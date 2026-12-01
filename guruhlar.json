@@ -93,6 +93,64 @@
      "sertifikat": "05-4736"
     }
    ]
+  },
+  {
+   "id": "2026-11-16-onlayn",
+   "nomi": "16.11.2026 guruhi",
+   "format": "Onlayn",
+   "boshlanish": "2026-11-16",
+   "tugash": "",
+   "soat": "",
+   "tinglovchilar": [
+    {
+     "fio": "ABDULLAYEVA FERUZA MARSOVNA",
+     "sertifikat": "05-4737"
+    },
+    {
+     "fio": "BAKAYEV SHOXMIRZO AKMALOVICH",
+     "sertifikat": "05-4738"
+    },
+    {
+     "fio": "BERDIYEVA ADOLAT KUBAYTOSHEVNA",
+     "sertifikat": "05-4739"
+    },
+    {
+     "fio": "DAVRONOVA GO‘ZALXON RAVSHAN QIZI",
+     "sertifikat": "05-4740"
+    },
+    {
+     "fio": "ELMURATOVA XUSNIYA ELDOR QIZI",
+     "sertifikat": "05-4741"
+    },
+    {
+     "fio": "MIRZAXMATOVA GULNOZA ZUXRIDDINOVNA",
+     "sertifikat": "05-4742"
+    },
+    {
+     "fio": "NARBAYEVA GO‘ZAL PAYZULLAYEVNA",
+     "sertifikat": "05-4743"
+    },
+    {
+     "fio": "PARDAYEVA LOBAR XAYDAROVNA",
+     "sertifikat": "05-4744"
+    },
+    {
+     "fio": "RAXMONOVA DILFUZA RAIMBERGANOVNA",
+     "sertifikat": "05-4745"
+    },
+    {
+     "fio": "SAIDXODJAYEVA DILNOZA ERGASHEVNA",
+     "sertifikat": "05-4746"
+    },
+    {
+     "fio": "USMONOV OYBEK XOTAMJONOVICH",
+     "sertifikat": "05-4747"
+    },
+    {
+     "fio": "XOLMANOV ADHAM MANSUR O'G'LI",
+     "sertifikat": "05-4748"
+    }
+   ]
   }
  ]
 }
