@@ -953,3 +953,7 @@ footer{margin-top:0;background:#070E22}
 @media (max-width:900px){.gr-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.gr-grid{grid-template-columns:1fr}.gr-people .gr-sn{display:none}}
 .gr-hero.compact > p:not(.eyebrow){display:none}.gr-hero.compact h1{font-size:clamp(1.6rem,3vw,2.2rem)}.gr-hero.compact .gr-search{display:none}
+/* Fasl bezagi tugmasi va fasl ranglari */
+.fasl-toggle{position:fixed;left:14px;bottom:14px;z-index:41;width:36px;height:36px;border-radius:50%;border:1px solid rgba(27,62,152,.25);background:rgba(255,255,255,.92);color:#1B3E98;font-size:16px;line-height:1;cursor:pointer;opacity:.85;box-shadow:0 6px 18px -8px rgba(15,37,102,.5);backdrop-filter:blur(6px);transition:transform .2s,opacity .2s}
+.fasl-toggle:hover{transform:scale(1.07)}
+.fasl-toggle.is-off{opacity:.5;filter:grayscale(1)}
