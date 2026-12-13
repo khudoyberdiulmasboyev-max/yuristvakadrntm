@@ -58,13 +58,44 @@
   }
   if (S === 'qish') FLAKES = [crystal(0), crystal(1), crystal(2)];
 
+  // Yangi yil archalari (1-dekabr – 14-yanvar): qor bilan birga aylanib tushadi
+  var now0 = new Date(), dd = now0.getDate();
+  var NY = (mo === 11) || (mo === 0 && dd <= 14);
+  var TREES = [];
+  function tree(hue) {
+    var w = 96, h = 120, cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+    var g = cv.getContext('2d');
+    g.shadowColor = 'rgba(0,40,20,.35)'; g.shadowBlur = 4;
+    g.fillStyle = '#6B3E1E'; g.fillRect(w / 2 - 6, h - 22, 12, 16);          // tana
+    [[h - 28, 44], [h - 52, 34], [h - 74, 24]].forEach(function (t, i) {    // uch qavat shox
+      g.beginPath(); g.moveTo(w / 2, t[0] - 34); g.lineTo(w / 2 + t[1], t[0]); g.lineTo(w / 2 - t[1], t[0]); g.closePath();
+      var gr = g.createLinearGradient(0, t[0] - 34, 0, t[0]); gr.addColorStop(0, hue[0]); gr.addColorStop(1, hue[1]);
+      g.fillStyle = gr; g.fill();
+      g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = 3; g.beginPath();                    // qor qatlami
+      g.moveTo(w / 2 - t[1] + 6, t[0] - 2); g.quadraticCurveTo(w / 2, t[0] + 4, w / 2 + t[1] - 6, t[0] - 2); g.stroke();
+    });
+    g.shadowBlur = 0;
+    [['#E53935', 34, 70], ['#FDD835', 60, 78], ['#1E88E5', 44, 52], ['#FDD835', 54, 34], ['#E53935', 62, 58], ['#FFFFFF', 40, 88]].forEach(function (b) {
+      g.fillStyle = b[0]; g.beginPath(); g.arc(b[1], b[2], 4, 0, 6.283); g.fill();                // oʻyinchoqlar
+    });
+    g.fillStyle = '#FFD54F'; g.shadowColor = 'rgba(255,213,79,.9)'; g.shadowBlur = 8;           // yulduz
+    g.beginPath();
+    for (var k = 0; k < 10; k++) { var r = k % 2 ? 4.5 : 11, a = -Math.PI / 2 + k * Math.PI / 5; g.lineTo(w / 2 + r * Math.cos(a), 12 + r * Math.sin(a)); }
+    g.closePath(); g.fill();
+    return cv;
+  }
+  if (S === 'qish' && NY) TREES = [tree(['#2E7D32', '#1B5E20']), tree(['#43A047', '#2E7D32']), tree(['#388E3C', '#1B5E20'])];
+
+
   var rnd = function (a, b) { return a + Math.random() * (b - a); };
   var pick = function (a) { return a[(Math.random() * a.length) | 0]; };
   function make(any) {
     var p = { x: rnd(0, W), y: any ? rnd(0, H) : -20, w: rnd(0, 6.28), rot: rnd(0, 6.28), vr: rnd(-0.03, 0.03), col: pick(CFG.colors) };
     if (S === 'qish')  {
       p.big = Math.random() < 0.38;                       // ~40% — koʻrinadigan kristallar, qolgani uzoqdagi mayda qor
-      if (p.big) { p.r = rnd(7, 15); p.img = pick(FLAKES); p.vy = rnd(0.45, 1.0); p.a = rnd(0.75, 1); p.vr = rnd(-0.012, 0.012); }
+      if (p.big) { p.r = rnd(7, 15); p.img = pick(FLAKES); p.vy = rnd(0.45, 1.0); p.a = rnd(0.75, 1); p.vr = rnd(-0.012, 0.012);
+        if (TREES.length && Math.random() < 0.3) { p.tree = true; p.img = pick(TREES); p.r = rnd(11, 19); p.vr = rnd(-0.008, 0.008); p.rot = rnd(-0.3, 0.3); p.a = 1; }
+      }
       else { p.r = rnd(0.9, 2.6); p.vy = p.r * 0.3 + 0.25; p.a = rnd(0.5, 0.9); }
     }
     if (S === 'bahor') { p.r = rnd(4, 7.5);   p.vy = rnd(0.5, 1.1); p.a = rnd(0.7, 0.95); }
@@ -101,7 +132,8 @@
       if (p.y > H + 30 || p.y < -60 || p.x > W + 40) { P[i] = make(false); continue; }
       x.save(); x.globalAlpha = p.a; x.translate(p.x, p.y);
       if (S === 'qish') {
-        if (p.big) { x.rotate(p.rot); var d = p.r * 2.2; x.drawImage(p.img, -d / 2, -d / 2, d, d); }
+        if (p.tree) { x.rotate(Math.sin(p.w) * 0.35); var tw = p.r * 1.9, th = tw * 1.25; x.drawImage(p.img, -tw / 2, -th / 2, tw, th); }
+        else if (p.big) { x.rotate(p.rot); var d = p.r * 2.2; x.drawImage(p.img, -d / 2, -d / 2, d, d); }
         else { x.beginPath(); x.arc(0, 0, p.r, 0, 6.283); x.fillStyle = p.col; x.shadowColor = 'rgba(60,100,170,.7)'; x.shadowBlur = 3; x.fill(); }
       }
       else if (S === 'bahor') petal(p);
