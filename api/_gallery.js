@@ -5,7 +5,7 @@ const INDEX = 'gallery/index.json';
 const KEEP = 60;
 
 async function putAny(pathname, body, contentType) {
-  // Ombor «Public» yoki «Private» boʻlishi mumkin — ikkalasida ham ishlaydi
+  // Ombor «Public» yoki «Private» boʻlishi mumkin - ikkalasida ham ishlaydi
   const opts = { addRandomSuffix: false, allowOverwrite: true, contentType, cacheControlMaxAge: 60 };
   try { return { ...(await put(pathname, body, { ...opts, access: 'public' })), access: 'public' }; }
   catch (e) { return { ...(await put(pathname, body, { ...opts, access: 'private' })), access: 'private' }; }

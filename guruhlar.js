@@ -1,4 +1,4 @@
-/* «Yurist va Kadr» — oʻquv guruhlari va sertifikatni tekshirish.
+/* «Yurist va Kadr» - oʻquv guruhlari va sertifikatni tekshirish.
    Maʼlumotlar guruhlar.json faylida. QR kod manzili: guruhlar.html?g=<guruh-id> */
 (function () {
   var MONTHS = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'];
@@ -10,9 +10,9 @@
     var x = d(a), y = d(b);
     if (!x) return '';
     if (!y) return x.d + '-' + MONTHS[x.m - 1] + ' ' + x.y;
-    if (x.y === y.y && x.m === y.m) return x.d + '–' + y.d + '-' + MONTHS[x.m - 1] + ' ' + x.y;
-    if (x.y === y.y) return x.d + '-' + MONTHS[x.m - 1] + ' – ' + y.d + '-' + MONTHS[y.m - 1] + ' ' + x.y;
-    return x.d + '.' + x.m + '.' + x.y + ' – ' + y.d + '.' + y.m + '.' + y.y;
+    if (x.y === y.y && x.m === y.m) return x.d + '-' + y.d + '-' + MONTHS[x.m - 1] + ' ' + x.y;
+    if (x.y === y.y) return x.d + '-' + MONTHS[x.m - 1] + ' - ' + y.d + '-' + MONTHS[y.m - 1] + ' ' + x.y;
+    return x.d + '.' + x.m + '.' + x.y + ' - ' + y.d + '.' + y.m + '.' + y.y;
   }
   function fmtClass(f) { f = norm(f); return f.indexOf('onlayn') === 0 ? 'on' : f.indexOf('oflayn') === 0 ? 'off' : 'wk'; }
 

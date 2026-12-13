@@ -1,4 +1,4 @@
-/* «Yurist va Kadr» — telefon menyusi, aloqa tugmasi, yuqoriga qaytish */
+/* «Yurist va Kadr» - telefon menyusi, aloqa tugmasi, yuqoriga qaytish */
 (function () {
   var MANAGER = 'https://t.me/yuristkadr_menejer';
   var PHONE = '+998900108615', PHONE_TXT = '+998 90 010 86 15';
@@ -231,7 +231,7 @@
     '<div class="cb-box" role="dialog" aria-modal="true" aria-labelledby="cbT">' +
       '<button type="button" class="cb-x" data-cbx aria-label="Yopish">✕</button>' +
       '<h3 id="cbT">Sizga qoʻngʻiroq qilamiz</h3>' +
-      '<p>Raqamingizni qoldiring — menejerimiz kurslar, narx va guruhlar haqida maʼlumot beradi.</p>' +
+      '<p>Raqamingizni qoldiring - menejerimiz kurslar, narx va guruhlar haqida maʼlumot beradi.</p>' +
       '<form class="cb-f" novalidate>' +
         '<label>Ismingiz<input name="name" autocomplete="name" placeholder="Masalan, Dilnoza" required></label>' +
         '<label>Telefon raqamingiz<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+998 90 123 45 67" required></label>' +
@@ -290,7 +290,7 @@
         clearTimeout(t); btn.disabled = false; btn.textContent = lbl;
         if (ok) { f.reset(); show('Rahmat! Tez orada sizga qoʻngʻiroq qilamiz.', 'ok'); return; }
         var text = 'Assalomu alaykum! Menga qoʻngʻiroq qiling.\nIsm: ' + name + '\nTelefon: ' + phone + '\nKurs: ' + f.format.value;
-        show('Hozir yuborib boʻlmadi. <a href="https://t.me/' + MANAGER + '?text=' + encodeURIComponent(text) + '" target="_blank" rel="noopener">Telegramda yuborish</a> tugmasini bosing — menejer chati tayyor matn bilan ochiladi.', 'bad');
+        show('Hozir yuborib boʻlmadi. <a href="https://t.me/' + MANAGER + '?text=' + encodeURIComponent(text) + '" target="_blank" rel="noopener">Telegramda yuborish</a> tugmasini bosing - menejer chati tayyor matn bilan ochiladi.', 'bad');
       });
   });
 })();

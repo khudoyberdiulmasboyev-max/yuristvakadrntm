@@ -1,4 +1,4 @@
-// «Yurist va Kadr» — Telegram kanallaridan «Markaz hayoti» uchun rasmlarni olib beradi (Vercel funksiyasi).
+// «Yurist va Kadr» - Telegram kanallaridan «Markaz hayoti» uchun rasmlarni olib beradi (Vercel funksiyasi).
 // Faqat dars, test, sertifikat topshirish va seminarlar haqidagi postlarning rasmlari olinadi.
 // Natija Vercel CDN'da 30 daqiqa saqlanadi.
 
@@ -8,7 +8,7 @@ const CHANNELS = ['kadr_yurist', 'yuristkadr'];
 const PAGES = 5;      // har bir kanaldan nechta sahifa (~20 post) koʻrib chiqiladi
 const LIMIT = 16;     // jami nechta rasm qaytariladi
 
-// Postda shulardan biri boʻlsa — markaz hayotiga oid (lotin va kirill)
+// Postda shulardan biri boʻlsa - markaz hayotiga oid (lotin va kirill)
 const TOPICS = [
   { cat: 'sert', label: 'Sertifikat', re: /sertifikat|сертификат/i },
   { cat: 'test', label: 'Yakuniy test', re: /yakuniy test|test topshir|якуний тест|тест топшир/i },
@@ -24,7 +24,7 @@ const decode = (s) => s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) =>
 const toText = (h) => decode(h.replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '')).replace(/\s+\n/g, '\n').trim();
 
 function caption(text) {
-  const line = text.split('\n').map((l) => l.replace(/[#@]\S+/g, '').replace(/[^\p{L}\p{N}\s«»"'‘’ʻʼ.,:;!?()–—-]/gu, '').trim()).find((l) => l.length > 8) || '';
+  const line = text.split('\n').map((l) => l.replace(/[#@]\S+/g, '').replace(/[^\p{L}\p{N}\s«»"'‘’ʻʼ.,:;!?()---]/gu, '').trim()).find((l) => l.length > 8) || '';
   return line.length > 80 ? line.slice(0, 77).replace(/\s+\S*$/, '') + '…' : line;
 }
 

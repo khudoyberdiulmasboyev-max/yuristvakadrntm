@@ -1,4 +1,4 @@
-/* «Yurist va Kadr» — Telegram kanallaridan yangiliklar va savol formasi */
+/* «Yurist va Kadr» - Telegram kanallaridan yangiliklar va savol formasi */
 (function () {
   var box = document.getElementById('news');
   if (!box) return;
@@ -26,7 +26,7 @@
     return { tags: tags.slice(0, 2), title: title, ex: ex };
   }
   function card(p) {
-    var s = split(p.text || '');
+    var s = split(String(p.text || '').replace(/[\u2013\u2014]/g, '-'));
     var img = p.img ? '<div class="nw-img"><img src="' + esc(p.img) + '" alt="" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></div>' : '';
     return '<a class="nw' + (p.img ? '' : ' noimg') + '" href="' + esc(p.url) + '" target="_blank" rel="noopener">' + img +
       '<div class="nw-b"><div class="nw-meta"><span class="nw-ch ' + esc(p.channel) + '">' + esc(NAMES[p.channel] || ('@' + p.channel)) + '</span><time>' + fmtDate(p.date) + '</time></div>' +
@@ -58,7 +58,7 @@
       return r.json();
     }).then(function (j) { if (!j || !j.posts || !j.posts.length) throw new Error('empty'); return j.posts; });
   }
-  // Avval jonli lenta (feed.php), u ishlamasa — saqlangan nusxa (posts.json)
+  // Avval jonli lenta (feed.php), u ishlamasa - saqlangan nusxa (posts.json)
   load('feed.php').catch(function () { return load('posts.json'); }).then(function (p) {
     posts = p; render();
   }).catch(function () {
@@ -92,10 +92,10 @@
       .then(function (sent) {
         clearTimeout(t); btn.disabled = false; btn.textContent = label;
         if (sent) { f.reset(); ok.hidden = false; return; }
-        // Server ishlamasa — savolni nusxalab, botni ochamiz
+        // Server ishlamasa - savolni nusxalab, botni ochamiz
         var txt = 'Savol (sayt orqali)\nIsm: ' + name + '\nAloqa: ' + contact + '\n\n' + q;
         try { navigator.clipboard.writeText(txt); } catch (x) {}
-        err.innerHTML = 'Hozir yuborib boʻlmadi. Savolingiz nusxalandi — <a href="https://t.me/yuristkadrbot" target="_blank" rel="noopener">@yuristkadrbot</a> ga joylab yuboring.';
+        err.innerHTML = 'Hozir yuborib boʻlmadi. Savolingiz nusxalandi - <a href="https://t.me/yuristkadrbot" target="_blank" rel="noopener">@yuristkadrbot</a> ga joylab yuboring.';
         err.hidden = false;
       });
   });
@@ -112,11 +112,11 @@
   fetch('api/photos', { signal: ctl ? ctl.signal : undefined }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
     clearTimeout(t);
     var ph = (j && j.photos) || [];
-    if (ph.length < 3) return; // kam boʻlsa — saytdagi doimiy rasmlar qoladi
+    if (ph.length < 3) return; // kam boʻlsa - saytdagi doimiy rasmlar qoladi
     var fresh = ph.slice(0, MAX).map(function (p) {
       return '<a href="' + esc(p.url) + '" target="_blank" rel="noopener" data-cat="' + esc(p.cat) + '" data-full="' + esc(p.img) + '"><figure>' +
         '<img src="' + esc(p.img) + '" alt="' + esc(p.caption || p.label) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest(\'a\').remove()">' +
-        '<figcaption><span>' + esc(p.label) + '</span>' + esc(p.caption) + '</figcaption></figure></a>';
+        '<figcaption><span>' + esc(p.label) + '</span>' + esc(String(p.caption || '').replace(/[\u2013\u2014]/g, '-')) + '</figcaption></figure></a>';
     }).join('');
     var old = [].slice.call(gal.querySelectorAll('a')).slice(0, Math.max(0, MAX - Math.min(ph.length, MAX)));
     gal.innerHTML = fresh;

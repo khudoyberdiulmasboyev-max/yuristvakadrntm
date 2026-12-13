@@ -1,15 +1,15 @@
 // Telegram guruhidan rasmlarni saytning «Markaz hayoti» galereyasiga qoʻshadi (Vercel funksiyasi).
 //
 // Qoidalar (guruhda):
-//   • Rasm izohida #sayt boʻlsa — rasm saytga chiqadi. Izohdagi qolgan matn rasm ostiga yoziladi.
+//   • Rasm izohida #sayt boʻlsa - rasm saytga chiqadi. Izohdagi qolgan matn rasm ostiga yoziladi.
 //   • Saytdagi rasmni olib tashlash: oʻsha rasm xabariga javob qilib #ochir yozing.
-//   • /id — guruh ID raqamini koʻrsatadi (sozlash uchun).
+//   • /id - guruh ID raqamini koʻrsatadi (sozlash uchun).
 //
 // Vercel → Settings → Environment Variables:
-//   GALLERY_BOT_TOKEN — rasmlar uchun alohida bot tokeni
-//   TG_HOOK_SECRET    — oʻzingiz oʻylab topgan maxfiy soʻz (lotin harf va raqamlar)
-//   GROUP_CHAT_IDS    — rasmlar qabul qilinadigan guruh ID raqami (bir nechta boʻlsa vergul bilan)
-//   BLOB_READ_WRITE_TOKEN — Vercel Blob ombori ulanganda oʻzi qoʻshiladi
+//   GALLERY_BOT_TOKEN - rasmlar uchun alohida bot tokeni
+//   TG_HOOK_SECRET    - oʻzingiz oʻylab topgan maxfiy soʻz (lotin harf va raqamlar)
+//   GROUP_CHAT_IDS    - rasmlar qabul qilinadigan guruh ID raqami (bir nechta boʻlsa vergul bilan)
+//   BLOB_READ_WRITE_TOKEN - Vercel Blob ombori ulanganda oʻzi qoʻshiladi
 import { addPhoto, removePhoto } from './_gallery.js';
 
 const TOPICS = [
@@ -42,7 +42,7 @@ export default async function handler(req, res) {
   const text = m.caption || m.text || '';
   const allowed = (process.env.GROUP_CHAT_IDS || '').split(',').map((s) => s.trim()).filter(Boolean);
 
-  // /id — guruh raqamini aytadi
+  // /id - guruh raqamini aytadi
   if (/^\/id(@\w+)?\b/.test(text)) {
     await tg(TOKEN, 'sendMessage', { chat_id: m.chat.id, reply_to_message_id: m.message_id,
       text: `Guruh ID: ${chatId}\nUni Vercel'da GROUP_CHAT_IDS sozlamasiga yozing.` });
@@ -51,7 +51,7 @@ export default async function handler(req, res) {
   if (!allowed.includes(chatId)) return res.status(200).json({ ok: true });
 
   try {
-    // #ochir — javob berilgan rasmni saytdan olib tashlash
+    // #ochir - javob berilgan rasmni saytdan olib tashlash
     if (DEL.test(text) && m.reply_to_message) {
       const id = `${chatId}_${m.reply_to_message.message_id}`;
       const ok = await removePhoto(id);

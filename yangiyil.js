@@ -1,5 +1,5 @@
-/* «Yangi yilga N kun qoldi» — sarlavha tepasida, oʻzi yangilanib turadi (Toshkent vaqti).
-   1–31-dekabr: sanoq; 1–7-yanvar: tabrik; qolgan vaqtda koʻrinmaydi. */
+/* «Yangi yilga N kun qoldi» - sarlavha tepasida, oʻzi yangilanib turadi (Toshkent vaqti).
+   1-31-dekabr: sanoq; 1-7-yanvar: tabrik; qolgan vaqtda koʻrinmaydi. */
 (function () {
   var head = document.querySelector('.site-head .wrap');
   if (!head) return;

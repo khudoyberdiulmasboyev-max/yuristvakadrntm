@@ -1,4 +1,4 @@
-/* «Yurist va Kadr» — "Qaysi kurs sizga mos?" va "Bilimingizni sinang" */
+/* «Yurist va Kadr» - "Qaysi kurs sizga mos?" va "Bilimingizni sinang" */
 (function () {
   function $(s, r) { return (r || document).querySelector(s); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]; }); }
@@ -13,8 +13,8 @@
   var finder = $('#finder');
   if (finder) {
     var RES = {
-      online: { t: 'Onlayn kurs', f: 'Onlayn kurs', d: ['18 kun, kuniga 2 soat', '15:00–17:00, Zoom platformasida', 'Jami 36 soat'], why: 'Ishdan ajralmasdan, istalgan viloyatdan qatnashasiz.' },
-      offline: { t: 'Oflayn kurs (9 kun)', f: 'Oflayn kurs (9 kun)', d: ['9 kun ketma-ket, kuniga 4 soat', '09:00–13:00, markazimizda', 'Jami 36 soat'], why: 'Qisqa muddatda, ustoz bilan yuzma-yuz toʻliq dasturni oʻtasiz.' },
+      online: { t: 'Onlayn kurs', f: 'Onlayn kurs', d: ['18 kun, kuniga 2 soat', '15:00-17:00, Zoom platformasida', 'Jami 36 soat'], why: 'Ishdan ajralmasdan, istalgan viloyatdan qatnashasiz.' },
+      offline: { t: 'Oflayn kurs (9 kun)', f: 'Oflayn kurs (9 kun)', d: ['9 kun ketma-ket, kuniga 4 soat', '09:00-13:00, markazimizda', 'Jami 36 soat'], why: 'Qisqa muddatda, ustoz bilan yuzma-yuz toʻliq dasturni oʻtasiz.' },
       weekend: { t: 'Shanba va yakshanbalik kurs', f: 'Shanba va yakshanbalik kurs', d: ['Faqat shanba va yakshanba', '5 hafta', 'Jami 40 soat'], why: 'Ish haftangizga xalal bermasdan, jonli darslarda qatnashasiz.' },
       org: { t: 'Tashkilot xodimlari uchun oʻquv', f: 'Tashkilot xodimlari uchun oʻquv', d: ['Markazda, onlayn yoki tashkilotingizda', 'Mavzular va jadval siz bilan kelishiladi'], why: 'Mavzular va jadval tashkilotingiz ehtiyojiga moslab tuziladi.' }
     };

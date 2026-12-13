@@ -1,6 +1,6 @@
 img[width][height]{height:auto}
 
-/* Layout: xalqtaliminfo.uz tartibi — banner, logo qatori, menyu chizigʻi, 2 ustun (asosiy + oʻng panel), kartochkalar, banner, rasmli roʻyxat, footer */
+/* Layout: xalqtaliminfo.uz tartibi - banner, logo qatori, menyu chizigʻi, 2 ustun (asosiy + oʻng panel), kartochkalar, banner, rasmli roʻyxat, footer */
 :root{
   /* Ranglar logodan: koʻk #1B3E98, kulrang #989898 */
   --bg:#FFFFFF; --page:#FFFFFF; --surface:#FFFFFF; --soft:#F2F4F8; --ink:#111827; --muted:#5B6474; --line:#E3E7EE;
@@ -224,7 +224,7 @@ aside.side{display:grid;gap:26px;align-content:start}
 .faq summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";color:var(--brand);font-size:1.2rem;line-height:1;font-weight:700}
-.faq details[open] summary::after{content:"–"}
+.faq details[open] summary::after{content:"-"}
 .faq details p{color:var(--muted);margin-top:8px;max-width:70ch}
 
 /* Roʻyxatdan oʻtish */

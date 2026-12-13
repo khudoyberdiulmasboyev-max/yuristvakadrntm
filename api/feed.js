@@ -1,4 +1,4 @@
-// «Yurist va Kadr» — Telegram kanallaridagi soʻnggi postlarni saytga olib beradi (Vercel funksiyasi).
+// «Yurist va Kadr» - Telegram kanallaridagi soʻnggi postlarni saytga olib beradi (Vercel funksiyasi).
 // Kanallar ochiq, shuning uchun token kerak emas: t.me/s/<kanal> sahifasi oʻqiladi.
 // Natija Vercel CDN'da 15 daqiqa saqlanadi.
 
@@ -21,7 +21,7 @@ function htmlToText(h) {
   ).replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
 }
 
-// Xabar matni bloki ichida ichma-ich <div> boʻlishi mumkin — yopilish tegini sanab topamiz
+// Xabar matni bloki ichida ichma-ich <div> boʻlishi mumkin - yopilish tegini sanab topamiz
 function innerDiv(html, start) {
   const open = html.indexOf('>', start) + 1;
   let depth = 1, i = open;

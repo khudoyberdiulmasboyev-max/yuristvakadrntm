@@ -1,7 +1,7 @@
-// «Yurist va Kadr» — sayt arizalari va savollarini Telegram botga yuboradi (Vercel funksiyasi).
+// «Yurist va Kadr» - sayt arizalari va savollarini Telegram botga yuboradi (Vercel funksiyasi).
 // Sozlamalar Vercel → Project → Settings → Environment Variables boʻlimida:
-//   BOT_TOKEN — @BotFather bergan token
-//   CHAT_IDS  — xabar boradigan chat ID (bir nechta boʻlsa vergul bilan)
+//   BOT_TOKEN - @BotFather bergan token
+//   CHAT_IDS  - xabar boradigan chat ID (bir nechta boʻlsa vergul bilan)
 
 const ALLOWED = ['Onlayn kurs', 'Oflayn kurs (9 kun)', 'Shanba va yakshanbalik kurs', 'Xarid faoliyati kursi', 'Qayta qoʻngʻiroq', 'Tashkilot xodimlari uchun oʻquv', 'Hali tanlamadim, maslahat kerak'];
 
@@ -18,7 +18,7 @@ export default async function handler(req, res) {
   const reply = (code, ok, message = '') => res.status(code).json({ ok, message });
   if (req.method !== 'POST') return reply(405, false, 'Faqat POST');
 
-  // Alohida bot sozlanmagan boʻlsa — rasmlar boti va ichki guruh ishlatiladi
+  // Alohida bot sozlanmagan boʻlsa - rasmlar boti va ichki guruh ishlatiladi
   const TOKEN = process.env.BOT_TOKEN || process.env.GALLERY_BOT_TOKEN || '';
   const CHATS = (process.env.CHAT_IDS || process.env.GROUP_CHAT_IDS || '').split(',').map((s) => s.trim()).filter(Boolean);
   if (!TOKEN || !CHATS.length) return reply(500, false, 'BOT_TOKEN yoki CHAT_IDS sozlanmagan');

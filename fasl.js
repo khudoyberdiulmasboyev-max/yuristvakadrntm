@@ -1,5 +1,5 @@
 /* Fasl bezagi: sana boʻyicha oʻzi almashadi.
-   Qish (dek–fev) — qor, Bahor (mar–may) — oʻrik gullari, Yoz (iyun–avg) — quyosh nurlari, Kuz (sen–noy) — barglar.
+   Qish (dek-fev) - qor, Bahor (mar-may) - oʻrik gullari, Yoz (iyun-avg) - quyosh nurlari, Kuz (sen-noy) - barglar.
    Pastki chap burchakdagi tugma bilan oʻchirib qoʻyish mumkin. */
 (function () {
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -26,7 +26,7 @@
 
   var x = c.getContext('2d'), W, H, P = [], raf = null;
 
-  // Qish: haqiqiy olti qirrali qor kristallari (oldindan chizib qoʻyiladi — tez ishlaydi)
+  // Qish: haqiqiy olti qirrali qor kristallari (oldindan chizib qoʻyiladi - tez ishlaydi)
   var FLAKES = [];
   function crystal(kind) {
     var R = 64, cv = document.createElement('canvas'); cv.width = cv.height = R * 2 + 8;
@@ -58,7 +58,7 @@
   }
   if (S === 'qish') FLAKES = [crystal(0), crystal(1), crystal(2)];
 
-  // Yangi yil archalari (1-dekabr – 14-yanvar): qor bilan birga aylanib tushadi
+  // Yangi yil archalari (1-dekabr - 14-yanvar): qor bilan birga aylanib tushadi
   var now0 = new Date(), dd = now0.getDate();
   var NY = (mo === 11) || (mo === 0 && dd <= 14);
   var TREES = [];
@@ -92,7 +92,7 @@
   function make(any) {
     var p = { x: rnd(0, W), y: any ? rnd(0, H) : -20, w: rnd(0, 6.28), rot: rnd(0, 6.28), vr: rnd(-0.03, 0.03), col: pick(CFG.colors) };
     if (S === 'qish')  {
-      p.big = Math.random() < 0.38;                       // ~40% — koʻrinadigan kristallar, qolgani uzoqdagi mayda qor
+      p.big = Math.random() < 0.38;                       // ~40% - koʻrinadigan kristallar, qolgani uzoqdagi mayda qor
       if (p.big) { p.r = rnd(7, 15); p.img = pick(FLAKES); p.vy = rnd(0.45, 1.0); p.a = rnd(0.75, 1); p.vr = rnd(-0.012, 0.012);
         if (TREES.length && Math.random() < 0.3) { p.tree = true; p.img = pick(TREES); p.r = rnd(11, 19); p.vr = rnd(-0.008, 0.008); p.rot = rnd(-0.3, 0.3); p.a = 1; }
       }

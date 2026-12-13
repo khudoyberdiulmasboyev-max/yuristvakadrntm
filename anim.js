@@ -1,4 +1,4 @@
-/* «Yurist va Kadr» — sahifa animatsiyalari */
+/* «Yurist va Kadr» - sahifa animatsiyalari */
 (function () {
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce || !('IntersectionObserver' in window)) return;

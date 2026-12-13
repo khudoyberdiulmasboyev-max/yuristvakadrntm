@@ -5,10 +5,10 @@ Natijada sayt shunday manzilda ochiladi:  https://yuristkadr.vercel.app
 (nomi bo‘sh bo‘lsa; band bo‘lsa, Vercel boshqa variant beradi)
 
 Bu papkada hammasi tayyor:
-  index.html va boshqa fayllar — sayt
-  api/feed.js   — kanallardan yangiliklarni olib beradi (token kerak emas)
-  api/ariza.js  — ariza va savollarni botga yuboradi
-  vercel.json   — Vercel sozlamasi (tegmang)
+  index.html va boshqa fayllar - sayt
+  api/feed.js   - kanallardan yangiliklarni olib beradi (token kerak emas)
+  api/ariza.js  - ariza va savollarni botga yuboradi
+  vercel.json   - Vercel sozlamasi (tegmang)
 
 
 1-QADAM. GITHUB'GA YUKLASH
@@ -19,7 +19,7 @@ Bu papkada hammasi tayyor:
 3. Ochilgan sahifada "uploading an existing file" havolasini bosing.
 4. ZIP'ni kompyuterda oching va ICHIDAGI BARCHA fayl va papkalarni
    (api, img, namuna papkalari bilan birga) brauzer oynasiga sudrab tashlang.
-   Diqqat: papkaning o‘zini emas, ichidagilarni tashlang — index.html eng
+   Diqqat: papkaning o‘zini emas, ichidagilarni tashlang - index.html eng
    yuqori darajada turishi kerak.
 5. Pastdagi "Commit changes" tugmasini bosing.
 
@@ -43,7 +43,7 @@ Deployments → oxirgisi → "…" → "Redeploy".
 BOT TOKENI VA CHAT ID
 ---------------------
 • Token: bot egasi akkauntidan @BotFather → /mybots → @yuristkadrbot →
-  "API Token". Uni hech kimga bermang va saytga yozmang — faqat Vercel'ga.
+  "API Token". Uni hech kimga bermang va saytga yozmang - faqat Vercel'ga.
 • Chat ID: savollar keladigan akkauntdan @userinfobot ga /start yozing,
   u ID raqamni ko‘rsatadi. Shu akkaunt @yuristkadrbot ga ham /start bosgan
   bo‘lishi shart (aks holda bot unga yoza olmaydi).
