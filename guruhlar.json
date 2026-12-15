@@ -205,6 +205,73 @@
      "sertifikat": "05-4758"
     }
    ]
+  },
+  {
+   "id": "01-onlayn-xarid",
+   "nomi": "01-Onlayn xarid guruh",
+   "format": "Onlayn",
+   "boshlanish": "",
+   "tugash": "",
+   "soat": "",
+   "mavzu": "Xarid faoliyatida moliyaviy nazorat va huquqiy xavfsizlik",
+   "tinglovchilar": [
+    {
+     "fio": "AKBAROV NODIRJON NOSIRJONOVICH",
+     "sertifikat": "05-4759"
+    },
+    {
+     "fio": "ARTIKOV MAVLONBEK AYBEKOVICH",
+     "sertifikat": "05-4760"
+    },
+    {
+     "fio": "AXMEDOV DILSHOD ISMATULLAYEVICH",
+     "sertifikat": "05-4761"
+    },
+    {
+     "fio": "JURAMIRZAYEV ORIFJON SOXIBJON O‘G‘LI",
+     "sertifikat": "05-4762"
+    },
+    {
+     "fio": "MAHMUDOV RAMAZON",
+     "sertifikat": "05-4763"
+    },
+    {
+     "fio": "MARDONOVA SARVINOZ ABDUXAKIMOVNA",
+     "sertifikat": "05-4764"
+    },
+    {
+     "fio": "MUXITDINOVA NIGORA ALISHEROVNA",
+     "sertifikat": "05-4765"
+    },
+    {
+     "fio": "O‘RINBOYEV ABDUVOXID YUSUFJON O‘G‘LI",
+     "sertifikat": "05-4766"
+    },
+    {
+     "fio": "OMONOV NURONBEK XUSAN O‘G‘LI",
+     "sertifikat": "05-4767"
+    },
+    {
+     "fio": "QAHHOROV RUSTAMJON ABDUQODIROVICH",
+     "sertifikat": "05-4768"
+    },
+    {
+     "fio": "XAYITOV BOBIRBEK ERGASHEVICH",
+     "sertifikat": "05-4769"
+    },
+    {
+     "fio": "XOSHIMALIYEV MUHAMMAD ZAFARJON O‘G‘LI",
+     "sertifikat": "05-4770"
+    },
+    {
+     "fio": "YUSUPOV AVAZBEK SHAVKATBEK O‘G‘LI",
+     "sertifikat": "05-4771"
+    },
+    {
+     "fio": "YUSUPOVA DILDORA BOZOROVNA",
+     "sertifikat": "05-4772"
+    }
+   ]
   }
  ]
 }

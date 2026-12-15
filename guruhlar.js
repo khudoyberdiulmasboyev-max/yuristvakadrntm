@@ -44,7 +44,7 @@
     var by = {};
     G.forEach(function (g) { var x = d(g.boshlanish); var k = x ? x.y + '-' + (x.m < 10 ? '0' : '') + x.m : '0'; (by[k] = by[k] || []).push(g); });
     $('grTimeline').innerHTML = Object.keys(by).sort().reverse().map(function (k) {
-      var p = k.split('-'), label = p.length === 2 ? MONTHS[+p[1] - 1] + ' ' + p[0] : '';
+      var p = k.split('-'), label = p.length === 2 ? MONTHS[+p[1] - 1] + ' ' + p[0] : 'Joriy guruhlar';
       return '<div class="gr-month"><h3><span>' + esc(label) + '</span></h3><div class="gr-grid">' + by[k].map(function (g) { return groupCard(g); }).join('') + '</div></div>';
     }).join('');
   }
