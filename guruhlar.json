@@ -272,6 +272,76 @@
      "sertifikat": "05-4772"
     }
    ]
+  },
+  {
+   "id": "2026-12-14-oflayn",
+   "nomi": "14.12.2026 guruhi",
+   "format": "Oflayn",
+   "boshlanish": "2026-12-14",
+   "tugash": "",
+   "soat": "",
+   "tinglovchilar": [
+    {
+     "fio": "ALIMOVA SHAXNOZA AXMATOVNA",
+     "sertifikat": "05-4773"
+    },
+    {
+     "fio": "ASADOV ASADULLA SATTOR O‘G‘LI",
+     "sertifikat": "05-4774"
+    },
+    {
+     "fio": "BABAYEVA SHAXNOZA XAMIDJANOVNA",
+     "sertifikat": "05-4775"
+    },
+    {
+     "fio": "ERKINOVA NILUFAR ASKAR QIZI",
+     "sertifikat": "05-4776"
+    },
+    {
+     "fio": "HAMROYEVA NARGIZA AXMADJONOVNA",
+     "sertifikat": "05-4777"
+    },
+    {
+     "fio": "KABIROVA DILAFRUZ ALIJANOVNA",
+     "sertifikat": "05-4778"
+    },
+    {
+     "fio": "KALANDAROV RASULBEK SHANAZAROVICH",
+     "sertifikat": "05-4779"
+    },
+    {
+     "fio": "MAMADJONOVA NILUFAR NASRULLAYEVNA",
+     "sertifikat": "05-4780"
+    },
+    {
+     "fio": "OMONOVA GULCHEXRA MURODJON QIZI",
+     "sertifikat": "05-4781"
+    },
+    {
+     "fio": "SAIDOV TEMURBEK BAXTIYOR O‘G‘LI",
+     "sertifikat": "05-4782"
+    },
+    {
+     "fio": "SHARIPOV ANVAR TURSUNPULATOVICH",
+     "sertifikat": "05-4783"
+    },
+    {
+     "fio": "UMURZOQOV BEKZOD OBIDJON O‘G‘LI",
+     "sertifikat": "05-4784"
+    },
+    {
+     "fio": "XAKIMOVA MUNIRA XAYRULLO QIZI",
+     "sertifikat": "05-4785"
+    },
+    {
+     "fio": "XAYDARALIYEVA XADICHA ADXAMALI QIZI",
+     "sertifikat": "05-4786"
+    },
+    {
+     "fio": "XUDAYBERDIYEVA IRODA RUSTAMOVNA",
+     "sertifikat": "05-4787"
+    }
+   ]
   }
  ]
 }
