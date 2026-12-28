@@ -27,18 +27,17 @@
   function card(h) {
     var free = !h.narx && h.bepul;
     var own = has(h);
-    var price = free ? '<span class="hj-price hj-free">Bepul</span>' : (h.narx ? '<span class="hj-price">' + som(h.narx) + '</span>' : '<span class="hj-price hj-ask">Narxini soʻrang</span>');
+    var tur = (h.tur || 'doc').toUpperCase();
+    var price = free ? '<span class="hj-price hj-free">Bepul</span>' : (h.narx ? '<span class="hj-price">' + som(h.narx) + '</span>' : '');
     var act;
-    if (own) act = '<a class="btn hj-get" href="/api/hujjat?kod=' + encodeURIComponent(ACC.kod) + '&id=' + encodeURIComponent(h.id) + '">↓ Yuklab olish</a>';
-    else if (free) act = '<a class="btn hj-get" href="' + esc(h.bepul) + '" download>↓ Yuklab olish</a>';
-    else act = '<a class="btn hj-buy" href="' + esc(buyUrl(h)) + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tg"/></svg>Sotib olish</a>';
-    return '<article class="hj-card' + (own ? ' own' : '') + '">' +
-      '<button type="button" class="hj-thumb" data-zoom="' + esc(h.rasm || '') + '" aria-label="Namunani kattaroq koʻrish">' +
-        (h.rasm ? '<img src="' + esc(h.rasm) + '" alt="" loading="lazy" decoding="async">' : '<span class="doc-ic">' + esc((h.tur || 'doc').toUpperCase()) + '</span>') +
-        (own ? '<span class="hj-flag">Sizda bor</span>' : '') + '</button>' +
-      '<div class="hj-body"><small class="hj-cat">' + esc(catName(h.yonalish)) + '</small><b>' + esc(h.nomi) + '</b>' +
-        (h.tavsif ? '<p>' + esc(h.tavsif) + '</p>' : '') +
-        '<div class="hj-foot">' + price + act + '</div></div></article>';
+    if (own) act = '<a class="hj-btn hj-get" href="/api/hujjat?kod=' + encodeURIComponent(ACC.kod) + '&id=' + encodeURIComponent(h.id) + '">↓ Yuklab olish</a>';
+    else if (free) act = '<a class="hj-btn hj-get" href="' + esc(h.bepul) + '" download>↓ Yuklab olish</a>';
+    else act = '<a class="hj-btn hj-buy" href="' + esc(buyUrl(h)) + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tg"/></svg>Sotib olish</a>';
+    return '<article class="hj-row' + (own ? ' own' : '') + '">' +
+      '<span class="doc-ic hj-ic t-' + esc(tur.toLowerCase()) + '" aria-hidden="true">' + esc(tur) + '</span>' +
+      '<div class="hj-t"><b>' + esc(h.nomi) + '</b>' +
+        (own ? '<span class="hj-flag">✓ Sizda bor</span>' : '') + price + '</div>' +
+      '<div class="hj-act">' + act + '</div></article>';
   }
 
   function renderCats() {
@@ -60,7 +59,7 @@
     list.forEach(function (h) { (groups[h.yonalish] = groups[h.yonalish] || []).push(h); });
     $('hjList').innerHTML = C.yonalishlar.filter(function (y) { return groups[y.id]; }).map(function (y) {
       return '<section class="hj-sec gr-month"><h3><span>' + esc(y.nomi) + '</span></h3>' + (y.tavsif ? '<p class="hj-sec-d">' + esc(y.tavsif) + '</p>' : '') +
-        '<div class="hj-grid">' + groups[y.id].map(card).join('') + '</div></section>';
+        '<div class="hj-rows">' + groups[y.id].map(card).join('') + '</div></section>';
     }).join('');
   }
 
