@@ -1010,3 +1010,6 @@ footer{margin-top:0;background:#070E22}
 .docs-more{margin-top:18px;text-align:center}
 @media (max-width:900px){.hj-grid{grid-template-columns:1fr 1fr}.hj-steps{grid-template-columns:1fr}}
 @media (max-width:560px){.hj-grid{grid-template-columns:1fr}}
+.hj-admin{margin-top:48px;text-align:center}
+.hj-admin a{color:var(--muted);font-size:.85rem;font-weight:700;text-decoration:none;border:1px dashed var(--line);border-radius:999px;padding:8px 16px}
+.hj-admin a:hover{color:var(--brand);border-color:var(--brand)}
