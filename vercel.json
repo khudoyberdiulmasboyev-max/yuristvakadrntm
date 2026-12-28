@@ -33,6 +33,9 @@
   "functions": {
     "api/hujjat.js": {
       "includeFiles": "{hujjat-fayl/**,hujjatlar.json}"
+    },
+    "api/stats.js": {
+      "includeFiles": "{guruhlar.json,hamkorlar.html,index.html}"
     }
   }
 }
