@@ -115,7 +115,7 @@ body{margin:0;background:var(--soft)}
           '<td>' + (r.tugash ? '<span class="' + (r.muddati_otgan ? 'off' : '') + '">' + esc(r.tugash) + (r.muddati_otgan ? ' (tugagan)' : '') + '</span>' : 'muddatsiz') + '</td>' +
           '<td>' + (r.ip ? '<b>' + esc(r.ip) + '</b><small>' + esc(r.faol) + ' dan</small>' : '<small>hali kirilmagan</small>') +
             (r.rad ? '<br><span class="warn">⚠ Boshqa IP\'dan ' + r.rad + ' marta urinish</span><br><small>' + esc(r.radIp) + ' · ' + esc(r.radVaqt) + '</small>' : '') + '</td>' +
-          '<td><small>Oxirgi kirish: ' + esc(r.kirish || '-') + '</small><br><small>Yuklab olindi: ' + r.yuklashlar + ' ta</small></td>' +
+          '<td>' + (r.vada ? '<small class="okk">✓ Vaʼda berdi: ' + esc(r.vada) + '</small><br>' : '') + '<small>Oxirgi kirish: ' + esc(r.kirish || '-') + '</small><br><small>Yuklab olindi: ' + r.yuklashlar + ' ta</small></td>' +
           '<td><div class="ad-acts"><button data-a="ip" data-h="' + esc(r.h) + '"' + (r.ip ? '' : ' disabled') + '>IP\'ni tozalash</button><button data-a="uzaytir" data-h="' + esc(r.h) + '">+30 kun</button><button class="del" data-a="ochir" data-h="' + esc(r.h) + '">Oʻchirish</button></div></td></tr>';
       }).join('');
     });
@@ -150,7 +150,7 @@ body{margin:0;background:var(--soft)}
     post({ amal: 'yangi', ids: ids, kun: $('kun').value, ism: ism }).then(function (j) {
       $('make').disabled = false;
       if (!j.ok) { $('ferr').hidden = false; $('ferr').textContent = j.xato || 'Xato'; return; }
-      var text = 'Assalomu alaykum! «Yurist va Kadr» hujjat namunalariga kirish:\n\n1) www.yuristvakadr.uz/hujjatlar.html sahifasini oching\n2) «Hujjat sotib olganmisiz?» oynasiga parolni kiriting: ' + j.parol + '\n\nParol ' + (j.tugash ? j.tugash + ' gacha' : 'muddatsiz') + ' amal qiladi va faqat siz birinchi kirgan internet manzilida ishlaydi. Uni boshqalarga bermang.';
+      var text = 'Assalomu alaykum! Ushbu namunalar «Yurist va Kadr» jamoasining mehnati boʻlib, Sizga omonat sifatida topshirilmoqda.\n\nAlloh taolo aytadi: «Ey imon keltirganlar! Alloh va Rasulga xiyonat qilmangiz va bilib turib, oʻzingizga berilgan omonatlarga xiyonat qilmangiz» (Anfol surasi, 27-oyat).\n\nParolni ishlatish bilan Siz hujjatlardan faqat oʻzingiz yoki oʻz tashkilotingiz ishida foydalanishga, ularni boshqalarga bermaslikka, tarqatmaslikka va sotmaslikka Alloh oldida vaʼda berasiz. Halol kasbimizni qadrlaganingiz uchun Alloh Sizdan rozi boʻlsin!\n\nHujjatlarni yuklab olish:\n1) www.yuristvakadr.uz/hujjatlar.html sahifasini oching\n2) «Hujjat sotib olganmisiz?» oynasiga parolni kiriting: ' + j.parol + '\n\nParol ' + (j.tugash ? j.tugash + ' gacha' : 'muddatsiz') + ' amal qiladi va faqat Siz birinchi kirgan internet manzilida ishlaydi.';
       $('out').hidden = false;
       $('out').innerHTML = '<b>Parol tayyor' + (j.tugash ? ' · ' + esc(j.tugash) + ' gacha' : '') + '</b><div class="ad-pw">' + esc(j.parol) + '</div><small>Bu parol faqat hozir koʻrinadi - mijozga darhol yuboring.</small>' +
         '<div class="ad-row"><button type="button" id="cp">Xabarni nusxalash</button></div>';

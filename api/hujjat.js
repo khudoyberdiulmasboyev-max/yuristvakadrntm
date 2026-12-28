@@ -154,6 +154,8 @@ export default async function handler(req, res) {
         await writeStore(db).catch(() => {});
         return res.status(403).json({ ok: false, xato: 'Bu parol boshqa IP manzildan faollashtirilgan. Internetingiz oʻzgargan boʻlsa, menejerga yozing - qayta ochib beradi.' });
       }
+      if (!r.vada && data.vada !== true) return res.status(400).json({ ok: false, xato: 'Kirish uchun «Vaʼda beraman» belgisini qoʻying.' });
+      if (!r.vada) r.vada = now();
       if (!r.ip) { r.ip = ip; r.faol = now(); }
       r.kirish = now();
       await writeStore(db);
@@ -174,7 +176,7 @@ export default async function handler(req, res) {
     if (data.amal === 'royxat') {
       const list = Object.entries(db.parollar).map(([h, r]) => ({
         h, ism: r.ism, oxiri: r.oxiri, ids: r.ids, yaratildi: fmtT(r.yaratildi), tugash: fmt(r.tugash), muddati_otgan: !!(r.tugash && now() > r.tugash),
-        ip: r.ip || '', faol: fmtT(r.faol), kirish: fmtT(r.kirish), yuklashlar: r.yuklashlar || 0, rad: r.rad || 0, radIp: r.radIp || '', radVaqt: fmtT(r.radVaqt),
+        ip: r.ip || '', faol: fmtT(r.faol), vada: fmtT(r.vada), kirish: fmtT(r.kirish), yuklashlar: r.yuklashlar || 0, rad: r.rad || 0, radIp: r.radIp || '', radVaqt: fmtT(r.radVaqt),
       })).sort((a, b) => (db.parollar[b.h].yaratildi || 0) - (db.parollar[a.h].yaratildi || 0));
       return res.json({ ok: true, list });
     }

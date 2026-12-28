@@ -1041,3 +1041,12 @@ footer{margin-top:0;background:#070E22}
 .hj-login input:focus{outline:0;border-color:var(--brand)}
 .hj-login .hj-btn{padding:11px 20px;font-size:.9rem}
 .hj-lerr{flex:1 0 100%;margin:0;color:#B91C1C;font-weight:700;font-size:.88rem}
+.hj-vada{flex:1 0 100%;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.84rem;line-height:1.5;color:var(--ink)}
+.hj-vada p{margin:0 0 6px}
+.hj-vada .hj-ayat{font-style:italic;color:var(--brand-deep)}
+.hj-vada label{display:inline-flex;align-items:center;gap:8px;margin-top:4px;cursor:pointer;font-size:.92rem}
+.hj-vada input{width:18px;height:18px;accent-color:var(--brand)}
+.hj-vada label{display:flex!important;justify-content:flex-start!important;width:auto!important;gap:10px!important;margin-top:8px}
+.hj-vada label input{flex:none;margin:0}
+.hj-vada label b{flex:none}
+.hj-login .hj-vada input[type=checkbox]{flex:none!important;min-width:0!important;width:18px!important;height:18px;padding:0;border:0;letter-spacing:0}

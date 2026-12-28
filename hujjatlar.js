@@ -69,8 +69,19 @@
     if (!ACC) {
       a.innerHTML = '<form class="hj-login" id="hjLogin" autocomplete="off"><div><b>Hujjat sotib olganmisiz?</b><small>Menejer bergan parolni kiriting - ochilgan hujjatlarni yuklab olasiz.</small></div>' +
         '<input id="hjPw" type="text" inputmode="text" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX" maxlength="12" aria-label="Parol">' +
-        '<button class="hj-btn hj-buy" type="submit">Kirish</button>' + (msg ? '<p class="hj-lerr">' + esc(msg) + '</p>' : '') + '</form>';
-      $('hjLogin').onsubmit = function (e) { e.preventDefault(); login($('hjPw').value); };
+        '<button class="hj-btn hj-buy" type="submit">Kirish</button>' +
+        '<div class="hj-vada"><p>Ushbu namunalar «Yurist va Kadr» jamoasining mehnati boʻlib, Sizga omonat sifatida topshirilmoqda.</p><p class="hj-ayat">Alloh taolo aytadi: «Ey imon keltirganlar! Alloh va Rasulga xiyonat qilmangiz va bilib turib, oʻzingizga berilgan omonatlarga xiyonat qilmangiz» (Anfol surasi, 27-oyat).</p><p>Parolni ishlatish bilan Siz hujjatlardan faqat oʻzingiz yoki oʻz tashkilotingiz ishida foydalanishga, ularni boshqalarga bermaslikka, tarqatmaslikka va sotmaslikka Alloh oldida vaʼda berasiz. Halol kasbimizni qadrlaganingiz uchun Alloh Sizdan rozi boʻlsin!</p>' +
+        '<label><input type="checkbox" id="hjVada"> <b>Vaʼda beraman</b></label></div>' +
+        (msg ? '<p class="hj-lerr">' + esc(msg) + '</p>' : '') + '</form>';
+      $('hjLogin').onsubmit = function (e) {
+        e.preventDefault();
+        if (!$('hjVada').checked) {
+          var er = document.querySelector('#hjLogin .hj-lerr');
+          if (!er) { er = document.createElement('p'); er.className = 'hj-lerr'; $('hjLogin').appendChild(er); }
+          er.textContent = 'Kirish uchun «Vaʼda beraman» belgisini qoʻying.'; return;
+        }
+        login($('hjPw').value);
+      };
       return;
     }
     var n = C.hujjatlar.filter(has).length;
@@ -82,7 +93,7 @@
 
   function login(pw) {
     var btn = document.querySelector('#hjLogin button'); if (btn) { btn.disabled = true; btn.textContent = '...'; }
-    fetch('/api/hujjat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ amal: 'kirish', parol: pw }) })
+    fetch('/api/hujjat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ amal: 'kirish', parol: pw, vada: true }) })
       .then(function (r) { return r.json(); }).then(function (j) {
         if (j && j.ok) { ACC = { t: j.t, ids: j.ids || [], ism: j.ism || '', tugash: j.tugash || '' }; store(j.t); renderAccess(); render(); }
         else renderAccess((j && j.xato) || 'Parol notoʻgʻri.');
