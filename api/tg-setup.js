@@ -1,3 +1,4 @@
+import { blobAuth } from './_blob.js';
 // Bir martalik sozlash: https://SAYT/api/tg-setup?key=<TG_HOOK_SECRET>
 // Rasmlar botini shu saytga ulaydi (Telegram webhook).
 export default async function handler(req, res) {
@@ -13,7 +14,7 @@ export default async function handler(req, res) {
     body: JSON.stringify({ url, secret_token: SECRET, allowed_updates: ['message', 'edited_message', 'channel_post'] }),
   }).then((x) => x.json()).catch((e) => ({ ok: false, description: String(e) }));
   const me = await fetch(`https://api.telegram.org/bot${TOKEN}/getMe`).then((x) => x.json()).catch(() => ({}));
-  const blob = process.env.BLOB_READ_WRITE_TOKEN ? 'ulangan ✓' : 'ULANMAGAN ✗ (Vercel → Storage → Blob)';
+  const blob = blobAuth() ? 'ulangan ✓' : 'ULANMAGAN ✗ (Vercel → Storage → Blob)';
   const groups = process.env.GROUP_CHAT_IDS || 'kiritilmagan ✗ (guruhda /id yozing)';
   return res.status(r.ok ? 200 : 500).send(
     (r.ok ? 'Tayyor ✓ Bot saytga ulandi.' : 'Xato: ' + (r.description || 'nomaʼlum')) +

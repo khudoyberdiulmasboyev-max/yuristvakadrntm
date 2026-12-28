@@ -1,4 +1,5 @@
 // «Yurist va Kadr» - Telegram kanallaridan «Markaz hayoti» uchun rasmlarni olib beradi (Vercel funksiyasi).
+import { blobAuth } from './_blob.js';
 // Faqat dars, test, sertifikat topshirish va seminarlar haqidagi postlarning rasmlari olinadi.
 // Natija Vercel CDN'da 30 daqiqa saqlanadi.
 
@@ -68,7 +69,7 @@ async function channel(ch) {
 export default async function handler(req, res) {
   const [group, ...lists] = await Promise.all([
     // Yopiq guruhdan #sayt bilan yuborilgan rasmlar (Vercel Blob ulangan boʻlsa)
-    process.env.BLOB_READ_WRITE_TOKEN ? readIndex().then((x) => (x.photos || []).map((p) => ({ ...p, url: p.img }))).catch(() => []) : Promise.resolve([]),
+    blobAuth() ? readIndex().then((x) => (x.photos || []).map((p) => ({ ...p, url: p.img }))).catch(() => []) : Promise.resolve([]),
     ...CHANNELS.map((c) => channel(c).catch(() => [])),
   ]);
   const seen = new Set();

@@ -20,6 +20,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { put, get } from '@vercel/blob';
+import { blobAuth, blobEnvNames } from './_blob.js';
 
 const ROOT = process.cwd();
 const STORE = 'hujjat-parol/index.json';
@@ -56,7 +57,7 @@ function newPassword() {
 
 // --- Parollar ombori (Vercel Blob, private) ---
 async function readStore() {
-  const r = await get(STORE, { access: 'private', useCache: false }).catch((e) => {
+  const r = await get(STORE, { access: 'private', useCache: false, ...blobAuth() }).catch((e) => {
     if (/not.?found|404/i.test(String(e && (e.message || e.name)))) return null;
     throw e;
   });
@@ -64,7 +65,7 @@ async function readStore() {
   return JSON.parse(await new Response(r.stream).text());
 }
 async function writeStore(db) {
-  await put(STORE, JSON.stringify(db), { access: 'private', addRandomSuffix: false, allowOverwrite: true, contentType: 'application/json', cacheControlMaxAge: 0 });
+  await put(STORE, JSON.stringify(db), { access: 'private', addRandomSuffix: false, allowOverwrite: true, contentType: 'application/json', cacheControlMaxAge: 0, ...blobAuth() });
 }
 
 // --- Sessiya tokeni: h~ip~tugash + imzo ---
@@ -111,7 +112,7 @@ export default async function handler(req, res) {
   res.setHeader('X-Robots-Tag', 'noindex');
   const S = secret();
   if (!S) return res.status(503).json({ ok: false, xato: 'Yuklab olish hali sozlanmagan.' });
-  if (!process.env.BLOB_READ_WRITE_TOKEN) return res.status(503).json({ ok: false, xato: 'Parollar ombori (Vercel Blob) ulanmagan.' });
+  if (!blobAuth()) { console.error('hujjat: Blob topilmadi, env:', blobEnvNames().join(',')); return res.status(503).json({ ok: false, xato: 'Parollar ombori (Vercel Blob) ulanmagan.', env: blobEnvNames() }); }
 
   try {
     if (req.method === 'GET') {
@@ -203,6 +204,7 @@ export default async function handler(req, res) {
     console.error('hujjat', e);
     const m = String(e && e.message || e);
     if (/private/i.test(m) && /public/i.test(m)) return res.status(500).json({ ok: false, xato: 'Blob ombori «Private» boʻlishi kerak.' });
+    if (/credentials|token/i.test(m)) return res.status(503).json({ ok: false, xato: 'Parollar ombori (Vercel Blob) ulanmagan.', env: blobEnvNames() });
     return res.status(500).json({ ok: false, xato: 'Server xatosi. Birozdan soʻng urinib koʻring.' });
   }
 }
