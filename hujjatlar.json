@@ -72,6 +72,26 @@
    "rasm": "hujjat-rasm/ishga-qabul-qollanma.jpg"
   },
   {
+   "id": "agent-mehnat-shartnomasi",
+   "nomi": "Agent bilan mehnat shartnomasi",
+   "tavsif": "Toʻliq shartnoma namunasi, 10 bet",
+   "yonalish": "ishga-qabul",
+   "tur": "docx",
+   "narx": 0,
+   "fayl": "Agent bilan mehnat shartnomasi",
+   "rasm": "hujjat-rasm/agent-mehnat-shartnomasi.jpg"
+  },
+  {
+   "id": "bosh-buxgalterni-ishga-qabul-qilish",
+   "nomi": "Bosh buxgalterni ishga qabul qilish",
+   "tavsif": "Buyruq namunasi: ikkinchi imzo huquqi va muhr biriktirish bilan",
+   "yonalish": "ishga-qabul",
+   "tur": "docx",
+   "narx": 0,
+   "fayl": "Bosh buxgalterni ishga qabul qilish buyrugʻi",
+   "rasm": "hujjat-rasm/bosh-buxgalterni-ishga-qabul-qilish.jpg"
+  },
+  {
    "id": "boshqa-ishga-otkazish-buyruqlari-5",
    "nomi": "Boshqa ishga oʻtkazish toʻgʻrisidagi buyruqlar (5 ta)",
    "tavsif": "Doimiy va vaqtincha boshqa ishga oʻtkazish buyruqlari",
@@ -190,6 +210,16 @@
    "narx": 0,
    "fayl": "Намуна_меҳнат_дафтарчаси_билдиришнома_",
    "rasm": "hujjat-rasm/mehnat-daftarchasi-bildirishnoma.jpg"
+  },
+  {
+   "id": "kochishni-rad-etganda-bekor-qilish",
+   "nomi": "Ish beruvchi bilan boshqa joyga koʻchishni rad etganda shartnomani bekor qilish",
+   "tavsif": "Buyruq, ogohlantirish xati va ariza, 3 bet (MK 146-modda 5-qism)",
+   "yonalish": "shartnomani-bekor-qilish",
+   "tur": "docx",
+   "narx": 0,
+   "fayl": "Boshqa joyga koʻchishni rad etganda MShni bekor qilish",
+   "rasm": "hujjat-rasm/kochishni-rad-etganda-bekor-qilish.jpg"
   },
   {
    "id": "sinov-natijasida-shartnomani-bekor-qilish",
