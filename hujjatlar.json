@@ -98,7 +98,8 @@
    "tur": "docx",
    "narx": 0,
    "fayl": "01-mavzu_Lokal_hujjatlar",
-   "toplam": true
+   "toplam": true,
+   "betlar": 96
   },
   {
    "id": "jamoa-shartnomasi",
@@ -108,7 +109,8 @@
    "tur": "doc",
    "narx": 0,
    "fayl": "Жамоа_шартномаси_намунаси",
-   "rasm": "hujjat-rasm/jamoa-shartnomasi.jpg"
+   "rasm": "hujjat-rasm/jamoa-shartnomasi.jpg",
+   "betlar": 49
   },
   {
    "id": "02-shaxsga-doir-malumotlar",
@@ -117,7 +119,8 @@
    "tur": "docx",
    "narx": 0,
    "fayl": "02-mavzu_Shaxsga_doir_malumotlar",
-   "toplam": true
+   "toplam": true,
+   "betlar": 5
   },
   {
    "id": "03-ishga-qabul-qilish",
@@ -126,7 +129,8 @@
    "tur": "docx",
    "narx": 0,
    "fayl": "03-mavzu_Ishga_qabul_qilish",
-   "toplam": true
+   "toplam": true,
+   "betlar": 13
   },
   {
    "id": "agent-mehnat-shartnomasi",
@@ -136,7 +140,8 @@
    "tur": "docx",
    "narx": 0,
    "fayl": "Agent bilan mehnat shartnomasi",
-   "rasm": "hujjat-rasm/agent-mehnat-shartnomasi.jpg"
+   "rasm": "hujjat-rasm/agent-mehnat-shartnomasi.jpg",
+   "betlar": 10
   },
   {
    "id": "ishga-qabul-qollanma",
@@ -146,7 +151,8 @@
    "tur": "pdf",
    "narx": 0,
    "fayl": "Ишга_қабул_МШ_2026",
-   "rasm": "hujjat-rasm/ishga-qabul-qollanma.jpg"
+   "rasm": "hujjat-rasm/ishga-qabul-qollanma.jpg",
+   "betlar": 38
   },
   {
    "id": "04-mehnat-shartlarini-ozgartirish",
@@ -155,7 +161,8 @@
    "tur": "docx",
    "narx": 0,
    "fayl": "04-mavzu_Mehnat_shartlarini_ozgartirish_va_boshqa_ishga_otkazish",
-   "toplam": true
+   "toplam": true,
+   "betlar": 10
   },
   {
    "id": "mehnat-shartlarini-ozgartirish-qollanma",
@@ -165,7 +172,8 @@
    "tur": "pdf",
    "narx": 0,
    "fayl": "Меҳнат_шартларини_ўзгартириш_тўлиқ",
-   "rasm": "hujjat-rasm/mehnat-shartlarini-ozgartirish-qollanma.jpg"
+   "rasm": "hujjat-rasm/mehnat-shartlarini-ozgartirish-qollanma.jpg",
+   "betlar": 34
   },
   {
    "id": "22-masofadan-ishlash",
@@ -174,7 +182,8 @@
    "tur": "docx",
    "narx": 0,
    "fayl": "22-mavzu_Masofadan_ishlash",
-   "toplam": true
+   "toplam": true,
+   "betlar": 8
   },
   {
    "id": "23-fuqarolik-huquqiy-shartnomalar",
@@ -183,7 +192,8 @@
    "tur": "docx",
    "narx": 0,
    "fayl": "23-mavzu_Fuqarolik-huquqiy_shartnomalar",
-   "toplam": true
+   "toplam": true,
+   "betlar": 12
   },
   {
    "id": "05-ish-vaqti-va-dam-olish",
@@ -192,7 +202,8 @@
    "tur": "docx",
    "narx": 0,
    "fayl": "05-mavzu_Ish_vaqti_va_dam_olish_vaqti",
-   "toplam": true
+   "toplam": true,
+   "betlar": 6
   },
   {
    "id": "06-maxsus-ish-vaqti-rejimlari",
@@ -201,7 +212,8 @@
    "tur": "docx",
    "narx": 0,
    "fayl": "06-mavzu_Maxsus_ish_vaqti_rejimlari",
-   "toplam": true
+   "toplam": true,
+   "betlar": 6
   },
   {
    "id": "ish-vaqti-qollanma",
@@ -211,7 +223,8 @@
    "tur": "pdf",
    "narx": 0,
    "fayl": "ЮристКадр_Иш_вақти_ва_дам_олиш_вақти_август",
-   "rasm": "hujjat-rasm/ish-vaqti-qollanma.jpg"
+   "rasm": "hujjat-rasm/ish-vaqti-qollanma.jpg",
+   "betlar": 34
   },
   {
    "id": "07-xizmat-safarlari",
@@ -220,7 +233,8 @@
    "tur": "docx",
    "narx": 0,
    "fayl": "07-mavzu_Xizmat_safarlari",
-   "toplam": true
+   "toplam": true,
+   "betlar": 9
   },
   {
    "id": "28-boshqa-ish-beruvchiga-xizmat-safari",
@@ -229,7 +243,8 @@
    "tur": "docx",
    "narx": 0,
    "fayl": "28-mavzu_Boshqa_ish_beruvchiga_xizmat_safari",
-   "toplam": true
+   "toplam": true,
+   "betlar": 2
   },
   {
    "id": "08-tatillar",
@@ -238,7 +253,8 @@
    "tur": "docx",
    "narx": 0,
    "fayl": "08-mavzu_Tatillar",
-   "toplam": true
+   "toplam": true,
+   "betlar": 8
   },
   {
    "id": "09-tatil-kompensatsiya-va-boshqa-tatillar",
@@ -247,7 +263,8 @@
    "tur": "docx",
    "narx": 0,
    "fayl": "09-mavzu_Tatilni_kompensatsiyaga_almashtirish_va_boshqa_tatillar",
-   "toplam": true
+   "toplam": true,
+   "betlar": 8
   },
   {
    "id": "10-orindoshlik-va-qoshimcha-ishlar",
@@ -256,7 +273,8 @@
    "tur": "docx",
    "narx": 0,
    "fayl": "10-mavzu_Orindoshlik_va_qoshimcha_ishlar",
-   "toplam": true
+   "toplam": true,
+   "betlar": 8
   },
   {
    "id": "11-ish-haqidan-ushlab-qolish",
@@ -265,7 +283,8 @@
    "tur": "docx",
    "narx": 0,
    "fayl": "11-mavzu_Ish_haqidan_ushlab_qolish",
-   "toplam": true
+   "toplam": true,
+   "betlar": 6
   },
   {
    "id": "12-kafolatli-va-kompensatsiya-tolovlari",
@@ -274,7 +293,8 @@
    "tur": "docx",
    "narx": 0,
    "fayl": "12-mavzu_Kafolatli_va_kompensatsiya_tolovlari",
-   "toplam": true
+   "toplam": true,
+   "betlar": 6
   },
   {
    "id": "13-moddiy-javobgarlik-shartnomalari",
@@ -283,7 +303,8 @@
    "tur": "docx",
    "narx": 0,
    "fayl": "13-mavzu_Zararni_undirish",
-   "toplam": true
+   "toplam": true,
+   "betlar": 6
   },
   {
    "id": "14-ragbatlantirish",
@@ -292,7 +313,8 @@
    "tur": "docx",
    "narx": 0,
    "fayl": "14-mavzu_Ragbatlantirish",
-   "toplam": true
+   "toplam": true,
+   "betlar": 16
   },
   {
    "id": "27-kasbga-tayyorlash-malaka-oshirish",
@@ -301,7 +323,8 @@
    "tur": "docx",
    "narx": 0,
    "fayl": "27-mavzu_Kasbga_tayyorlash_va_malaka_oshirish",
-   "toplam": true
+   "toplam": true,
+   "betlar": 5
   },
   {
    "id": "26-mehnatni-muhofaza-qilish",
@@ -310,7 +333,8 @@
    "tur": "docx",
    "narx": 0,
    "fayl": "26-mavzu_Mehnatni_muhofaza_qilish",
-   "toplam": true
+   "toplam": true,
+   "betlar": 6
   },
   {
    "id": "15-intizomiy-jazo",
@@ -319,7 +343,8 @@
    "tur": "docx",
    "narx": 0,
    "fayl": "15-mavzu_Intizomiy_jazo",
-   "toplam": true
+   "toplam": true,
+   "betlar": 4
   },
   {
    "id": "16-xizmat-tekshiruvi",
@@ -328,7 +353,8 @@
    "tur": "docx",
    "narx": 0,
    "fayl": "16-mavzu_Xizmat_tekshiruvi",
-   "toplam": true
+   "toplam": true,
+   "betlar": 10
   },
   {
    "id": "mehnat-intizomi-qollanma",
@@ -338,7 +364,8 @@
    "tur": "pdf",
    "narx": 0,
    "fayl": "Э_Мехнат_интизоми_Интизомий_жазолар_Интизомий_жазони_олиб_ташлаш",
-   "rasm": "hujjat-rasm/mehnat-intizomi-qollanma.jpg"
+   "rasm": "hujjat-rasm/mehnat-intizomi-qollanma.jpg",
+   "betlar": 19
   },
   {
    "id": "intizomiy-jazoni-olib-tashlash",
@@ -357,7 +384,8 @@
    "tur": "docx",
    "narx": 0,
    "fayl": "33-mavzu_Ishga_tiklash_va_ishdan_chetlashtirish",
-   "toplam": true
+   "toplam": true,
+   "betlar": 9
   },
   {
    "id": "ishdan-chetlashtirish",
@@ -376,7 +404,8 @@
    "tur": "docx",
    "narx": 0,
    "fayl": "17-mavzu_Mehnatga_layoqatsizlik",
-   "toplam": true
+   "toplam": true,
+   "betlar": 4
   },
   {
    "id": "18-bekor-qilish-umumiy-asoslari",
@@ -385,7 +414,8 @@
    "tur": "docx",
    "narx": 0,
    "fayl": "18-mavzu_Mehnat_shartnomasini_bekor_qilish_umumiy_asoslari",
-   "toplam": true
+   "toplam": true,
+   "betlar": 5
   },
   {
    "id": "19-sinov-yangi-shartlar-kelishuv",
@@ -394,7 +424,8 @@
    "tur": "docx",
    "narx": 0,
    "fayl": "19-mavzu_Sinov_natijasi_yangi_shartlar_va_kelishuv_boyicha_bekor_qilish",
-   "toplam": true
+   "toplam": true,
+   "betlar": 9
   },
   {
    "id": "20-xodim-tashabbusi-saylanmaganlik",
@@ -403,7 +434,8 @@
    "tur": "docx",
    "narx": 0,
    "fayl": "20-mavzu_Xodim_tashabbusi_saylanmaganlik_va_shartnoma_asosi",
-   "toplam": true
+   "toplam": true,
+   "betlar": 5
   },
   {
    "id": "21-muddat-tugashi-bilan-bekor-qilish",
@@ -412,7 +444,8 @@
    "tur": "docx",
    "narx": 0,
    "fayl": "21-mavzu_Muddat_tugashi_bilan_bekor_qilish",
-   "toplam": true
+   "toplam": true,
+   "betlar": 6
   },
   {
    "id": "24-taraflar-ixtiyoriga-boglik-bolmagan-1",
@@ -421,7 +454,8 @@
    "tur": "docx",
    "narx": 0,
    "fayl": "24-mavzu_Taraflar_ixtiyoriga_bogliq_bolmagan_holatlar_1",
-   "toplam": true
+   "toplam": true,
+   "betlar": 5
   },
   {
    "id": "25-taraflar-ixtiyoriga-boglik-bolmagan-2",
@@ -430,7 +464,8 @@
    "tur": "docx",
    "narx": 0,
    "fayl": "25-mavzu_Taraflar_ixtiyoriga_bogliq_bolmagan_holatlar_2",
-   "toplam": true
+   "toplam": true,
+   "betlar": 5
   },
   {
    "id": "29-ish-beruvchi-tashabbusi-1",
@@ -439,7 +474,8 @@
    "tur": "docx",
    "narx": 0,
    "fayl": "29-mavzu_Ish_beruvchi_tashabbusi_bilan_bekor_qilish_1",
-   "toplam": true
+   "toplam": true,
+   "betlar": 26
   },
   {
    "id": "30-ish-beruvchi-tashabbusi-2",
@@ -448,7 +484,8 @@
    "tur": "docx",
    "narx": 0,
    "fayl": "30-mavzu_Ish_beruvchi_tashabbusi_bilan_bekor_qilish_2",
-   "toplam": true
+   "toplam": true,
+   "betlar": 17
   },
   {
    "id": "kochishni-rad-etganda-bekor-qilish",
@@ -458,7 +495,8 @@
    "tur": "docx",
    "narx": 0,
    "fayl": "Boshqa joyga koʻchishni rad etganda MShni bekor qilish",
-   "rasm": "hujjat-rasm/kochishni-rad-etganda-bekor-qilish.jpg"
+   "rasm": "hujjat-rasm/kochishni-rad-etganda-bekor-qilish.jpg",
+   "betlar": 3
   },
   {
    "id": "sinov-natijasida-shartnomani-bekor-qilish",
@@ -487,7 +525,8 @@
    "tur": "docx",
    "narx": 0,
    "fayl": "31-mavzu_Nazorat_tekshirish_va_javobgarlik",
-   "toplam": true
+   "toplam": true,
+   "betlar": 5
   },
   {
    "id": "34-mehnat-nizolari",
@@ -496,7 +535,8 @@
    "tur": "docx",
    "narx": 0,
    "fayl": "34-mavzu_Mehnat_nizolari",
-   "toplam": true
+   "toplam": true,
+   "betlar": 6
   },
   {
    "id": "32-korporativ-madaniyat",
@@ -505,7 +545,8 @@
    "tur": "docx",
    "narx": 0,
    "fayl": "32-mavzu_Jamoa_korporativ_madaniyat_va_vaqtni_boshqarish",
-   "toplam": true
+   "toplam": true,
+   "betlar": 5
   },
   {
    "id": "dfx-mehnat-shartnomasi",
@@ -515,7 +556,8 @@
    "tur": "docx",
    "narx": 0,
    "fayl": "ДФХ_меҳнат_шартномаси",
-   "rasm": "hujjat-rasm/dfx-mehnat-shartnomasi.jpg"
+   "rasm": "hujjat-rasm/dfx-mehnat-shartnomasi.jpg",
+   "betlar": 9
   },
   {
    "id": "dfx-xizmat-tekshiruvi",
@@ -525,7 +567,8 @@
    "tur": "docx",
    "narx": 0,
    "fayl": "ДФХ_хизмат_текшируви",
-   "rasm": "hujjat-rasm/dfx-xizmat-tekshiruvi.jpg"
+   "rasm": "hujjat-rasm/dfx-xizmat-tekshiruvi.jpg",
+   "betlar": 9
   },
   {
    "id": "dfx-intizomiy-jazo",
@@ -535,7 +578,8 @@
    "tur": "docx",
    "narx": 0,
    "fayl": "ДФХчи_интизомий_жазо",
-   "rasm": "hujjat-rasm/dfx-intizomiy-jazo.jpg"
+   "rasm": "hujjat-rasm/dfx-intizomiy-jazo.jpg",
+   "betlar": 6
   }
  ]
 }

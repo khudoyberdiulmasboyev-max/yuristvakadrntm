@@ -28,11 +28,21 @@
           "value": "noindex"
         }
       ]
+    },
+    {
+      "source": "/hujjat-sahifa/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
     }
   ],
   "functions": {
     "api/hujjat.js": {
-      "includeFiles": "{hujjat-fayl/**,hujjatlar.json}"
+      "includeFiles": "{hujjat-sahifa/**,hujjatlar.json,api/_wm/**}",
+      "maxDuration": 15
     },
     "api/stats.js": {
       "includeFiles": "{guruhlar.json,hamkorlar.html,index.html}"

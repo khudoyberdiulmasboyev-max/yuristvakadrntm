@@ -1,5 +1,6 @@
 // «Yurist va Kadr» - pullik hujjat namunalarini yuklab berish (Vercel funksiyasi).
-// Hujjatlar repoda shifrlangan holda turadi: hujjat-fayl/<id>.enc (RSA-OAEP + AES-256-GCM).
+// Hujjatlar fayl sifatida berilmaydi: sahifalari rasm holida repoda shifrlangan - hujjat-sahifa/<id>/<n>.enc
+// (RSA-OAEP + AES-256-GCM). Har bir sahifaga server mijoz ismi, IP va vaqtni himoya belgisi qilib chizadi.
 // Har bir mijozga bitta parol beriladi. Parol birinchi kirilgan IP manzilga bogʻlanadi
 // va boshqa IP'dan ishlamaydi (admin sahifada IP'ni tozalash mumkin).
 //
@@ -10,11 +11,12 @@
 //
 // POST {amal:'kirish', parol}                                  -> mijoz kirishi, sessiya tokeni
 // GET  /api/hujjat?t=TOKEN                                     -> sessiya holati
-// GET  /api/hujjat?t=TOKEN&id=X                                -> hujjatni yuklab berish
+// GET  /api/hujjat?t=TOKEN&id=X&p=N                            -> N-sahifa rasmi (himoya belgisi bilan, faqat koʻrish)
+// POST {amal:'buzish', t, sabab}                               -> skrinshot/nusxa urinishi: parol bloklanadi
 // POST {amal:'admin', parol}                                   -> admin parolini tekshirish
 // POST {amal:'yangi', admin, ism, ids, kun}                    -> mijozga yangi parol
 // POST {amal:'royxat', admin}                                  -> berilgan parollar
-// POST {amal:'ip', admin, h} | {amal:'uzaytir', admin, h, kun} | {amal:'ochir', admin, h}
+// POST {amal:'ip'|'uzaytir'|'ochir'|'blokdan', admin, h}
 
 import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
@@ -22,10 +24,33 @@ import path from 'node:path';
 import { put, get } from '@vercel/blob';
 import { blobAuth, blobEnvNames } from './_blob.js';
 
+let _sharp, _font;
+async function wmTools() {
+  if (!_sharp) _sharp = (await import('sharp')).default;
+  if (!_font) { const ot = (await import('opentype.js')).default; const b = await fs.readFile(path.join(ROOT, 'api', '_wm', 'DejaVuSans-Bold.ttf')); _font = ot.parse(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength)); }
+  return { sharp: _sharp, font: _font };
+}
+// Sahifa rasmiga himoya belgisi: qiyshiq takrorlanuvchi yozuv + pastki qator (shrift kerak emas - matn chiziqqa aylantiriladi)
+async function watermark(img, label) {
+  const { sharp, font } = await wmTools();
+  const m = await sharp(img).metadata(); const W = m.width, H = m.height;
+  const p = font.getPath(label, 0, 0, 24); const bb = p.getBoundingBox(); const lw = bb.x2 - bb.x1;
+  let uses = '';
+  for (let y = -H * 0.6, r = 0; y < H * 1.6; y += 230, r++) for (let x = -W + (r % 2) * (lw / 2 + 60); x < W * 2; x += lw + 120) uses += `<use href="#l" x="${x.toFixed(0)}" y="${y.toFixed(0)}"/>`;
+  const f2 = font.getPath('yuristvakadr.uz · faqat koʻrish uchun · ' + label, 0, 0, 17); const b2 = f2.getBoundingBox();
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs><path id="l" d="${p.toPathData(1)}"/></defs>` +
+    `<g transform="rotate(-28 ${W / 2} ${H / 2})" fill="#1B3E98" fill-opacity="0.15">${uses}</g>` +
+    `<rect x="0" y="${H - 40}" width="${W}" height="40" fill="#0F2566" fill-opacity="0.88"/>` +
+    `<g transform="translate(${Math.max(8, (W - (b2.x2 - b2.x1)) / 2).toFixed(0)} ${H - 14})" fill="#F2B53A"><path d="${f2.toPathData(1)}"/></g></svg>`;
+  return sharp(img).composite([{ input: Buffer.from(svg), top: 0, left: 0 }]).webp({ quality: 55 }).toBuffer();
+}
+
 const ROOT = process.cwd();
 const STORE = 'hujjat-parol/index.json';
 const ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const SESSION_H = 12;
+const BLOK_XATO = 'Parolingiz bloklangan: skrinshot, nusxa yoki ulashishga urinish aniqlandi. Qayta kirish uchun kirishni qaytadan sotib oling.';
+const SABABLAR = { printscreen: 'PrintScreen tugmasi', nusxa: 'Nusxa koʻchirish', chop: 'Chop etish', saqlash: 'Sahifani saqlash', devtools: 'Dasturchi vositalari', fokus: 'Oynadan 3 marta chiqish (ekran yozish/kesib olish)', boshqa: 'Taqiqlangan amal' };
 const b64u = (b) => Buffer.from(b).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const unb64u = (s) => Buffer.from(String(s).replace(/-/g, '+').replace(/_/g, '/'), 'base64');
 const clean = (v, max) => String(v ?? '').trim().replace(/[\x00-\x1F\x7F~|]/g, ' ').slice(0, max);
@@ -56,7 +81,12 @@ function newPassword() {
 }
 
 // --- Parollar ombori (Vercel Blob, private) ---
-async function readStore() {
+let _cache = null, _cacheAt = 0;
+async function readStore(fresh) {
+  if (!fresh && _cache && now() - _cacheAt < 15000) return JSON.parse(JSON.stringify(_cache));
+  const db = await readStoreRaw(); _cache = db; _cacheAt = now(); return JSON.parse(JSON.stringify(db));
+}
+async function readStoreRaw() {
   const r = await get(STORE, { access: 'private', useCache: false, ...blobAuth() }).catch((e) => {
     if (/not.?found|404/i.test(String(e && (e.message || e.name)))) return null;
     throw e;
@@ -65,6 +95,7 @@ async function readStore() {
   return JSON.parse(await new Response(r.stream).text());
 }
 async function writeStore(db) {
+  _cache = JSON.parse(JSON.stringify(db)); _cacheAt = now();
   await put(STORE, JSON.stringify(db), { access: 'private', addRandomSuffix: false, allowOverwrite: true, contentType: 'application/json', cacheControlMaxAge: 0, ...blobAuth() });
 }
 
@@ -82,8 +113,8 @@ function readToken(mac, t) {
 async function catalog() { return JSON.parse(await fs.readFile(path.join(ROOT, 'hujjatlar.json'), 'utf8')); }
 const allowed = (ids, h) => ids.includes('*') || ids.includes(h.id) || ids.includes('y:' + h.yonalish);
 
-async function decrypt(id, privB64) {
-  const buf = await fs.readFile(path.join(ROOT, 'hujjat-fayl', id + '.enc'));
+async function decrypt(rel, privB64) {
+  const buf = await fs.readFile(path.join(ROOT, rel));
   const kl = buf.readUInt16BE(0);
   const priv = crypto.createPrivateKey({ key: Buffer.from(privB64, 'base64'), format: 'der', type: 'pkcs8' });
   const key = crypto.privateDecrypt({ key: priv, padding: crypto.constants.RSA_PKCS1_OAEP_PADDING, oaepHash: 'sha256' }, buf.subarray(2, 2 + kl));
@@ -91,7 +122,6 @@ async function decrypt(id, privB64) {
   d.setAuthTag(buf.subarray(14 + kl, 30 + kl));
   return Buffer.concat([d.update(buf.subarray(30 + kl)), d.final()]);
 }
-const MIME = { docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', doc: 'application/msword', pdf: 'application/pdf', xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', zip: 'application/zip' };
 
 // Sessiyani tekshirish: imzo, muddat, IP va parol hali amalda ekanini
 async function session(S, req, t) {
@@ -102,6 +132,7 @@ async function session(S, req, t) {
   const db = await readStore();
   const r = db.parollar[tk.h];
   if (!r) return { xato: 'Parol bekor qilingan. Menejerga murojaat qiling.', kod: 403 };
+  if (r.blok) return { xato: BLOK_XATO, kod: 403, blok: true };
   if (r.tugash && now() > r.tugash) return { xato: 'Parol muddati tugagan. Uzaytirish uchun menejerga yozing.', kod: 403 };
   if (r.ip && r.ip !== tk.ip) return { xato: 'Bu parol boshqa IP manzilga bogʻlangan.', kod: 403 };
   return { r, h: tk.h, db };
@@ -124,15 +155,16 @@ export default async function handler(req, res) {
       const h = C.hujjatlar.find((x) => x.id === id);
       if (!h || !/^[a-z0-9-]+$/.test(id)) return res.status(404).json({ ok: false, xato: 'Hujjat topilmadi' });
       if (!allowed(s.r.ids, h)) return res.status(403).json({ ok: false, xato: 'Bu hujjat sizga ochilmagan' });
-      const file = await decrypt(id, S.priv);
-      s.r.yuklashlar = (s.r.yuklashlar || 0) + 1; s.r.oxirgi = now();
-      await writeStore(s.db).catch(() => {});
-      const tur = (h.tur || 'docx').toLowerCase();
-      const name = (h.fayl || h.nomi || id).replace(/[\\/:*?"<>|]/g, '').slice(0, 120) + '.' + tur;
-      res.setHeader('Content-Type', MIME[tur] || 'application/octet-stream');
-      res.setHeader('Content-Disposition', `attachment; filename="${id}.${tur}"; filename*=UTF-8''${encodeURIComponent(name)}`);
-      res.setHeader('Content-Length', file.length);
-      return res.status(200).send(file);
+      const pn = parseInt(req.query.p, 10);
+      if (!pn) return res.json({ ok: true, betlar: h.betlar || 0, nomi: h.nomi });
+      if (pn < 1 || pn > (h.betlar || 0)) return res.status(404).json({ ok: false, xato: 'Sahifa topilmadi' });
+      const img = await decrypt(`hujjat-sahifa/${id}/${pn}.enc`, S.priv);
+      const label = `${s.r.ism || 'Mijoz'} · ${clientIp(req)} · ${fmtT(now())}`;
+      const out = await watermark(img, label);
+      res.setHeader('Content-Type', 'image/webp');
+      res.setHeader('Content-Disposition', 'inline');
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+      return res.status(200).send(out);
     }
     if (req.method !== 'POST') return res.status(405).json({ ok: false, xato: 'Faqat GET/POST' });
 
@@ -145,9 +177,10 @@ export default async function handler(req, res) {
       const pw = normPw(data.parol);
       if (pw.length < 8) { await wait(600); return res.status(401).json({ ok: false, xato: 'Parol notoʻgʻri.' }); }
       const h = pwHash(S.mac, pw), ip = clientIp(req);
-      const db = await readStore();
+      const db = await readStore(true);
       const r = db.parollar[h];
       if (!r) { await wait(800); return res.status(401).json({ ok: false, xato: 'Parol notoʻgʻri.' }); }
+      if (r.blok) return res.status(403).json({ ok: false, xato: BLOK_XATO, blok: true });
       if (r.tugash && now() > r.tugash) return res.status(403).json({ ok: false, xato: 'Parol muddati tugagan. Uzaytirish uchun menejerga yozing.' });
       if (r.ip && r.ip !== ip) {
         r.rad = (r.rad || 0) + 1; r.radIp = ip; r.radVaqt = now();
@@ -157,10 +190,24 @@ export default async function handler(req, res) {
       if (!r.vada && data.vada !== true) return res.status(400).json({ ok: false, xato: 'Kirish uchun «Vaʼda beraman» belgisini qoʻying.' });
       if (!r.vada) r.vada = now();
       if (!r.ip) { r.ip = ip; r.faol = now(); }
-      r.kirish = now();
+      r.kirish = now(); r.kirishlar = (r.kirishlar || 0) + 1;
       await writeStore(db);
       const exp = Math.min(r.tugash || Infinity, now() + SESSION_H * 3600e3);
       return res.json({ ok: true, t: makeToken(S.mac, h, ip, exp), ids: r.ids, ism: r.ism, tugash: fmt(r.tugash) });
+    }
+
+    // --- Buzish urinishi: parol darhol bloklanadi ---
+    if (data.amal === 'buzish') {
+      const tk = readToken(S.mac, data.t);
+      if (!tk) return res.status(401).json({ ok: false });
+      const db = await readStore(true);
+      const r = db.parollar[tk.h];
+      if (r && !r.blok) {
+        const k = clean(data.sabab, 20);
+        r.blok = now(); r.blokSabab = SABABLAR[k] || SABABLAR.boshqa; r.blokIp = clientIp(req);
+        await writeStore(db);
+      }
+      return res.json({ ok: true, xato: BLOK_XATO });
     }
 
     // --- Admin amallari ---
@@ -171,12 +218,12 @@ export default async function handler(req, res) {
     }
     if (data.amal === 'admin') return res.json({ ok: true });
 
-    const db = await readStore();
+    const db = await readStore(true);
     const H = clean(data.h, 40);
     if (data.amal === 'royxat') {
       const list = Object.entries(db.parollar).map(([h, r]) => ({
         h, ism: r.ism, oxiri: r.oxiri, ids: r.ids, yaratildi: fmtT(r.yaratildi), tugash: fmt(r.tugash), muddati_otgan: !!(r.tugash && now() > r.tugash),
-        ip: r.ip || '', faol: fmtT(r.faol), vada: fmtT(r.vada), kirish: fmtT(r.kirish), yuklashlar: r.yuklashlar || 0, rad: r.rad || 0, radIp: r.radIp || '', radVaqt: fmtT(r.radVaqt),
+        ip: r.ip || '', faol: fmtT(r.faol), vada: fmtT(r.vada), kirish: fmtT(r.kirish), kirishlar: r.kirishlar || 0, blok: fmtT(r.blok), blokSabab: r.blokSabab || '', blokIp: r.blokIp || '', rad: r.rad || 0, radIp: r.radIp || '', radVaqt: fmtT(r.radVaqt),
       })).sort((a, b) => (db.parollar[b.h].yaratildi || 0) - (db.parollar[a.h].yaratildi || 0));
       return res.json({ ok: true, list });
     }
@@ -199,6 +246,7 @@ export default async function handler(req, res) {
       const kun = Math.max(1, Math.min(3650, parseInt(data.kun, 10) || 30));
       r.tugash = Math.max(now(), r.tugash || now()) + kun * 86400e3;
     } else if (data.amal === 'ochir') delete db.parollar[H];
+    else if (data.amal === 'blokdan') { r.blok = 0; r.blokSabab = ''; r.blokIp = ''; }
     else return res.status(400).json({ ok: false, xato: 'Notoʻgʻri amal' });
     await writeStore(db);
     return res.json({ ok: true });

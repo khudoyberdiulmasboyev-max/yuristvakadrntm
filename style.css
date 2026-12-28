@@ -1050,3 +1050,19 @@ footer{margin-top:0;background:#070E22}
 .hj-vada label input{flex:none;margin:0}
 .hj-vada label b{flex:none}
 .hj-login .hj-vada input[type=checkbox]{flex:none!important;min-width:0!important;width:18px!important;height:18px;padding:0;border:0;letter-spacing:0}
+/* Namunalar: himoyalangan ko'rish oynasi */
+html.hj-noscroll,html.hj-noscroll body{overflow:hidden}
+.hj-viewer{position:fixed;inset:0;z-index:80;background:#1a1f2e;display:flex;flex-direction:column;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.hj-vbar{flex:none;display:flex;align-items:center;gap:14px;padding:12px 18px;background:#0F2566;color:#fff}
+.hj-vbar b{font-size:1rem;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hj-vnote{font-size:.78rem;color:#F2B53A;font-weight:700;white-space:nowrap}
+.hj-vclose{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:1.6rem;line-height:1;cursor:pointer}
+.hj-vpages{flex:1;overflow-y:auto;padding:20px 12px 60px;display:flex;flex-direction:column;align-items:center;gap:16px;-webkit-overflow-scrolling:touch}
+.hj-page{width:min(860px,100%);height:auto;aspect-ratio:993/1404;background:#fff;border-radius:4px;box-shadow:0 10px 30px rgba(0,0,0,.4);pointer-events:none}
+.hj-page.ok{aspect-ratio:auto}
+.hj-vshield{display:none;position:absolute;inset:0;background:#0b1020;color:#fff;font-weight:800;font-size:1.2rem;align-items:center;justify-content:center;text-align:center;padding:20px}
+.hj-viewer.hj-hidden .hj-vshield{display:flex}
+.hj-viewer.hj-hidden .hj-vpages{visibility:hidden}
+.hj-warn{color:#B91C1C}
+@media print{.hj-viewer,.hj-page{display:none!important}body::before{content:"Chop etish taqiqlangan";display:block;font:700 24px sans-serif;padding:40px}}
+@media (max-width:600px){.hj-vnote{display:none}}
