@@ -999,7 +999,7 @@ footer{margin-top:0;background:#070E22}
 .hj-body p{color:var(--muted);font-size:.86rem;margin:0}
 .hj-foot{margin-top:auto;padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .hj-price{font-weight:900;font-size:1.05rem}
-.hj-price.free{color:#16A34A}.hj-price.ask{color:var(--muted);font-size:.85rem;font-weight:700}
+.hj-price.hj-free{color:#16A34A}.hj-price.hj-ask{color:var(--muted);font-size:.85rem;font-weight:700}
 .hj-foot .btn{padding:9px 16px;font-size:.88rem;display:inline-flex;align-items:center;gap:6px}
 .hj-buy svg{width:16px;height:16px;fill:currentColor}
 .hj-get{background:#16A34A;color:#fff}

@@ -1,13 +1,275 @@
 {
  "menejer": "yuristkadr_menejer",
  "yonalishlar": [
-  {"id": "shartnomani-bekor-qilish", "nomi": "Mehnat shartnomasini bekor qilish"},
-  {"id": "intizomiy-javobgarlik", "nomi": "Intizomiy javobgarlik va ishdan chetlashtirish"}
+  {
+   "id": "ishga-qabul",
+   "nomi": "Ishga qabul qilish"
+  },
+  {
+   "id": "ozgartirish",
+   "nomi": "Mehnat shartlarini oʻzgartirish va boshqa ishga oʻtkazish"
+  },
+  {
+   "id": "ish-vaqti",
+   "nomi": "Ish vaqti va dam olish vaqti"
+  },
+  {
+   "id": "intizomiy-javobgarlik",
+   "nomi": "Intizomiy javobgarlik va ishdan chetlashtirish"
+  },
+  {
+   "id": "shartnomani-bekor-qilish",
+   "nomi": "Mehnat shartnomasini bekor qilish"
+  },
+  {
+   "id": "jamoa-shartnomasi",
+   "nomi": "Jamoa shartnomasi va ichki mehnat tartibi"
+  },
+  {
+   "id": "davlat-xizmati",
+   "nomi": "Davlat fuqarolik xizmatchilari"
+  }
  ],
  "hujjatlar": [
-  {"id": "sinov-natijasida-shartnomani-bekor-qilish", "nomi": "Dastlabki sinov natijasiga koʻra mehnat shartnomasini bekor qilish", "tavsif": "Buyruq va xodimga ogohlantirish xati", "yonalish": "shartnomani-bekor-qilish", "tur": "docx", "narx": 0, "bepul": "sinov-natijasida-shartnomani-bekor-qilish.docx", "rasm": "hujjat-rasm/sinov-natijasida-shartnomani-bekor-qilish.jpg"},
-  {"id": "vazifalarni-buzish-sababli-bekor-qilish", "nomi": "Mehnat vazifalari muntazam buzilgani sababli shartnomani bekor qilish", "tavsif": "Buyruq namunasi, ikki variantda", "yonalish": "shartnomani-bekor-qilish", "tur": "docx", "narx": 0, "bepul": "vazifalarni-buzish-sababli-bekor-qilish.docx", "rasm": "hujjat-rasm/vazifalarni-buzish-sababli-bekor-qilish.jpg"},
-  {"id": "ishdan-chetlashtirish", "nomi": "Mast holatda ishga kelgan xodimni ishdan chetlashtirish", "tavsif": "Buyruq namunasi", "yonalish": "intizomiy-javobgarlik", "tur": "docx", "narx": 0, "bepul": "ishdan-chetlashtirish.docx", "rasm": "hujjat-rasm/ishdan-chetlashtirish.jpg"},
-  {"id": "intizomiy-jazoni-olib-tashlash", "nomi": "Intizomiy jazoni muddatidan avval olib tashlash", "tavsif": "Buyruq namunasi", "yonalish": "intizomiy-javobgarlik", "tur": "docx", "narx": 0, "bepul": "intizomiy-jazoni-olib-tashlash.docx", "rasm": "hujjat-rasm/intizomiy-jazoni-olib-tashlash.jpg"}
+  {
+   "id": "ishga-qabul-buyruqlari-9",
+   "nomi": "Ishga qabul qilish toʻgʻrisidagi buyruqlar (9 ta)",
+   "tavsif": "Yangi MK boʻyicha turli toifadagi xodimlarni, jumladan sinov muddati bilan ishga qabul qilish buyruqlari",
+   "yonalish": "ishga-qabul",
+   "tur": "docx",
+   "narx": 0,
+   "fayl": "Ишга_қабул_қилиш_буйруқлари_9_та",
+   "rasm": "hujjat-rasm/ishga-qabul-buyruqlari-9.jpg"
+  },
+  {
+   "id": "haydovchini-ishga-qabul-qilish",
+   "nomi": "Haydovchini ishga qabul qilish",
+   "tavsif": "Buyruq namunasi",
+   "yonalish": "ishga-qabul",
+   "tur": "docx",
+   "narx": 0,
+   "fayl": "Шофёрни_ишга_қабул_қилиш",
+   "rasm": "hujjat-rasm/haydovchini-ishga-qabul-qilish.jpg"
+  },
+  {
+   "id": "ishlab-chiqarish-talimi-shartnomasi",
+   "nomi": "Ishlab chiqarish taʼlimi shartnomasi",
+   "tavsif": "Shartnoma namunasi, 4 bet",
+   "yonalish": "ishga-qabul",
+   "tur": "docx",
+   "narx": 0,
+   "fayl": "Ишлаб_чиқариш_таълими_шартномасидан_намуна",
+   "rasm": "hujjat-rasm/ishlab-chiqarish-talimi-shartnomasi.jpg"
+  },
+  {
+   "id": "ishga-qabul-qollanma",
+   "nomi": "Ishga qabul qilish hujjatlarini rasmiylashtirish",
+   "tavsif": "Qoʻllanma, 38 bet: tanishtirish tartibi, mehnat shartnomasi, buyruqlar",
+   "yonalish": "ishga-qabul",
+   "tur": "pdf",
+   "narx": 0,
+   "fayl": "Ишга_қабул_МШ_2026",
+   "rasm": "hujjat-rasm/ishga-qabul-qollanma.jpg"
+  },
+  {
+   "id": "boshqa-ishga-otkazish-buyruqlari-5",
+   "nomi": "Boshqa ishga oʻtkazish toʻgʻrisidagi buyruqlar (5 ta)",
+   "tavsif": "Doimiy va vaqtincha boshqa ishga oʻtkazish buyruqlari",
+   "yonalish": "ozgartirish",
+   "tur": "docx",
+   "narx": 0,
+   "fayl": "Бошқа_ишга_ўтказиш_буйруқлар_5_ТА",
+   "rasm": "hujjat-rasm/boshqa-ishga-otkazish-buyruqlari-5.jpg"
+  },
+  {
+   "id": "ish-joyini-ozgartirish",
+   "nomi": "Xodimning ish joyini oʻzgartirish",
+   "tavsif": "Buyruq namunasi (xodimning roziligisiz)",
+   "yonalish": "ozgartirish",
+   "tur": "docx",
+   "narx": 0,
+   "fayl": "Буйруқ_иш_жойини_ўзгартириш",
+   "rasm": "hujjat-rasm/ish-joyini-ozgartirish.jpg"
+  },
+  {
+   "id": "mehnat-shartlarini-ozgartirish-qollanma",
+   "nomi": "Mehnat shartlarini oʻzgartirish. Boshqa ishga oʻtkazish",
+   "tavsif": "Qoʻllanma, 34 bet: MK 133-modda asosida",
+   "yonalish": "ozgartirish",
+   "tur": "pdf",
+   "narx": 0,
+   "fayl": "Меҳнат_шартларини_ўзгартириш_тўлиқ",
+   "rasm": "hujjat-rasm/mehnat-shartlarini-ozgartirish-qollanma.jpg"
+  },
+  {
+   "id": "qisqartirilgan-ish-vaqti",
+   "nomi": "Qisqartirilgan ish vaqti belgilash",
+   "tavsif": "Ish hajmi kamayganligi munosabati bilan buyruq namunasi",
+   "yonalish": "ish-vaqti",
+   "tur": "docx",
+   "narx": 0,
+   "fayl": "33_Қисқартирилган_иш_вақти_буйруқ",
+   "rasm": "hujjat-rasm/qisqartirilgan-ish-vaqti.jpg"
+  },
+  {
+   "id": "tungi-vaqtga-jalb-etish",
+   "nomi": "Xodimni tungi vaqtda ishga jalb etish",
+   "tavsif": "Buyruq namunasi (MK 188-modda)",
+   "yonalish": "ish-vaqti",
+   "tur": "docx",
+   "narx": 0,
+   "fayl": "34-_Тунги_вақтга_жалб_этиш",
+   "rasm": "hujjat-rasm/tungi-vaqtga-jalb-etish.jpg"
+  },
+  {
+   "id": "toliqsiz-ish-vaqti",
+   "nomi": "Toʻliqsiz ish vaqti belgilash",
+   "tavsif": "Buyruq namunalari",
+   "yonalish": "ish-vaqti",
+   "tur": "docx",
+   "narx": 0,
+   "fayl": "35_Тўлиқсиз_иш_вақти_тўғрисидаги_буйруқлар",
+   "rasm": "hujjat-rasm/toliqsiz-ish-vaqti.jpg"
+  },
+  {
+   "id": "ish-vaqti-qollanma",
+   "nomi": "Ish vaqti va dam olish vaqti",
+   "tavsif": "Qoʻllanma, 34 bet: ish vaqtini belgilash buyruqlarini rasmiylashtirish",
+   "yonalish": "ish-vaqti",
+   "tur": "pdf",
+   "narx": 0,
+   "fayl": "ЮристКадр_Иш_вақти_ва_дам_олиш_вақти_август",
+   "rasm": "hujjat-rasm/ish-vaqti-qollanma.jpg"
+  },
+  {
+   "id": "xizmat-tekshiruvi-dalolatnomasi",
+   "nomi": "Xizmat tekshiruvi natijalari haqida dalolatnoma",
+   "tavsif": "Dalolatnoma namunasi (MK 302-311-moddalar)",
+   "yonalish": "intizomiy-javobgarlik",
+   "tur": "docx",
+   "narx": 0,
+   "fayl": "Хизмат_текшируви_далолатномаси",
+   "rasm": "hujjat-rasm/xizmat-tekshiruvi-dalolatnomasi.jpg"
+  },
+  {
+   "id": "mehnat-intizomi-qollanma",
+   "nomi": "Mehnat intizomi. Intizomiy jazolar va ularni olib tashlash",
+   "tavsif": "Qoʻllanma, 19 bet: xizmat tekshiruvi, intizomiy jazolar",
+   "yonalish": "intizomiy-javobgarlik",
+   "tur": "pdf",
+   "narx": 0,
+   "fayl": "Э_Мехнат_интизоми_Интизомий_жазолар_Интизомий_жазони_олиб_ташлаш",
+   "rasm": "hujjat-rasm/mehnat-intizomi-qollanma.jpg"
+  },
+  {
+   "id": "ishdan-chetlashtirish",
+   "nomi": "Mast holatda ishga kelgan xodimni ishdan chetlashtirish",
+   "tavsif": "Buyruq namunasi",
+   "yonalish": "intizomiy-javobgarlik",
+   "tur": "docx",
+   "narx": 0,
+   "bepul": "ishdan-chetlashtirish.docx",
+   "rasm": "hujjat-rasm/ishdan-chetlashtirish.jpg"
+  },
+  {
+   "id": "intizomiy-jazoni-olib-tashlash",
+   "nomi": "Intizomiy jazoni muddatidan avval olib tashlash",
+   "tavsif": "Buyruq namunasi",
+   "yonalish": "intizomiy-javobgarlik",
+   "tur": "docx",
+   "narx": 0,
+   "bepul": "intizomiy-jazoni-olib-tashlash.docx",
+   "rasm": "hujjat-rasm/intizomiy-jazoni-olib-tashlash.jpg"
+  },
+  {
+   "id": "mehnat-daftarchasi-bildirishnoma",
+   "nomi": "Buyruqdan koʻchirma va mehnat daftarchasini olib ketish haqida bildirishnoma",
+   "tavsif": "Bildirishnoma namunasi",
+   "yonalish": "shartnomani-bekor-qilish",
+   "tur": "docx",
+   "narx": 0,
+   "fayl": "Намуна_меҳнат_дафтарчаси_билдиришнома_",
+   "rasm": "hujjat-rasm/mehnat-daftarchasi-bildirishnoma.jpg"
+  },
+  {
+   "id": "sinov-natijasida-shartnomani-bekor-qilish",
+   "nomi": "Dastlabki sinov natijasiga koʻra mehnat shartnomasini bekor qilish",
+   "tavsif": "Buyruq va xodimga ogohlantirish xati",
+   "yonalish": "shartnomani-bekor-qilish",
+   "tur": "docx",
+   "narx": 0,
+   "bepul": "sinov-natijasida-shartnomani-bekor-qilish.docx",
+   "rasm": "hujjat-rasm/sinov-natijasida-shartnomani-bekor-qilish.jpg"
+  },
+  {
+   "id": "vazifalarni-buzish-sababli-bekor-qilish",
+   "nomi": "Mehnat vazifalari muntazam buzilgani sababli shartnomani bekor qilish",
+   "tavsif": "Buyruq namunasi, ikki variantda",
+   "yonalish": "shartnomani-bekor-qilish",
+   "tur": "docx",
+   "narx": 0,
+   "bepul": "vazifalarni-buzish-sababli-bekor-qilish.docx",
+   "rasm": "hujjat-rasm/vazifalarni-buzish-sababli-bekor-qilish.jpg"
+  },
+  {
+   "id": "jamoa-shartnomasi",
+   "nomi": "Jamoa shartnomasi",
+   "tavsif": "Toʻliq namuna, 49 bet",
+   "yonalish": "jamoa-shartnomasi",
+   "tur": "doc",
+   "narx": 0,
+   "fayl": "Жамоа_шартномаси_намунаси",
+   "rasm": "hujjat-rasm/jamoa-shartnomasi.jpg"
+  },
+  {
+   "id": "jamoa-shartnomasi-maketi",
+   "nomi": "Jamoa shartnomasi maketi (dastlabki namuna)",
+   "tavsif": "Toʻliq maket, 59 bet",
+   "yonalish": "jamoa-shartnomasi",
+   "tur": "doc",
+   "narx": 0,
+   "fayl": "2023_Жамоа_шартномаси_макети_дастлабки_намунаси",
+   "rasm": "hujjat-rasm/jamoa-shartnomasi-maketi.jpg"
+  },
+  {
+   "id": "ichki-mehnat-tartibi-qoidalari",
+   "nomi": "Ichki mehnat tartibi qoidalari toʻgʻrisida nizom",
+   "tavsif": "Jamoa shartnomasiga ilova, 18 bet",
+   "yonalish": "jamoa-shartnomasi",
+   "tur": "docx",
+   "narx": 0,
+   "fayl": "Ички_мехнат_тартиб_коидалари",
+   "rasm": "hujjat-rasm/ichki-mehnat-tartibi-qoidalari.jpg"
+  },
+  {
+   "id": "dfx-mehnat-shartnomasi",
+   "nomi": "Davlat fuqarolik xizmatchisi bilan mehnat shartnomasi",
+   "tavsif": "Shartnoma namunasi, 9 bet",
+   "yonalish": "davlat-xizmati",
+   "tur": "docx",
+   "narx": 0,
+   "fayl": "ДФХ_меҳнат_шартномаси",
+   "rasm": "hujjat-rasm/dfx-mehnat-shartnomasi.jpg"
+  },
+  {
+   "id": "dfx-xizmat-tekshiruvi",
+   "nomi": "Davlat fuqarolik xizmatchisiga nisbatan xizmat tekshiruvi",
+   "tavsif": "Buyruq va hujjatlar toʻplami, 9 bet",
+   "yonalish": "davlat-xizmati",
+   "tur": "docx",
+   "narx": 0,
+   "fayl": "ДФХ_хизмат_текшируви",
+   "rasm": "hujjat-rasm/dfx-xizmat-tekshiruvi.jpg"
+  },
+  {
+   "id": "dfx-intizomiy-jazo",
+   "nomi": "Davlat fuqarolik xizmatchisiga intizomiy jazo qoʻllash",
+   "tavsif": "Qaror namunalari, 6 bet",
+   "yonalish": "davlat-xizmati",
+   "tur": "docx",
+   "narx": 0,
+   "fayl": "ДФХчи_интизомий_жазо",
+   "rasm": "hujjat-rasm/dfx-intizomiy-jazo.jpg"
+  }
  ]
 }

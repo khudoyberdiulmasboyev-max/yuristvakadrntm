@@ -27,7 +27,7 @@
   function card(h) {
     var free = !h.narx && h.bepul;
     var own = has(h);
-    var price = free ? '<span class="hj-price free">Bepul</span>' : (h.narx ? '<span class="hj-price">' + som(h.narx) + '</span>' : '<span class="hj-price ask">Narxini soʻrang</span>');
+    var price = free ? '<span class="hj-price hj-free">Bepul</span>' : (h.narx ? '<span class="hj-price">' + som(h.narx) + '</span>' : '<span class="hj-price hj-ask">Narxini soʻrang</span>');
     var act;
     if (own) act = '<a class="btn hj-get" href="/api/hujjat?kod=' + encodeURIComponent(ACC.kod) + '&id=' + encodeURIComponent(h.id) + '">↓ Yuklab olish</a>';
     else if (free) act = '<a class="btn hj-get" href="' + esc(h.bepul) + '" download>↓ Yuklab olish</a>';
