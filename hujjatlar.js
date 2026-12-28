@@ -1,12 +1,12 @@
 /* «Yurist va Kadr» - hujjat namunalari katalogi.
    Katalog: hujjatlar.json. Sotib olish - menejer Telegrami orqali.
-   Menejer bergan shaxsiy havola: hujjatlar.html?kod=<kod> - kod brauzerda saqlanadi,
+   Menejer bergan parol bilan kiriladi (bitta IP manzil). Sessiya tokeni brauzerda saqlanadi,
    ochilgan hujjatlar /api/hujjat orqali yuklab olinadi. */
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]; }); };
   var norm = function (s) { return String(s || '').toLowerCase().replace(/[ʻʼ'`‘’]/g, '').replace(/\s+/g, ' ').trim(); };
-  var KEY = 'yk_hkod';
+  var KEY = 'yk_htok';
   var C = { yonalishlar: [], hujjatlar: [], menejer: 'yuristkadr_menejer' };
   var cat = 'all', q = '', ACC = null;
 
@@ -30,7 +30,7 @@
     var tur = (h.tur || 'doc').toUpperCase();
     var price = free ? '<span class="hj-price hj-free">Bepul</span>' : (h.narx ? '<span class="hj-price">' + som(h.narx) + '</span>' : '');
     var act;
-    if (own) act = '<a class="hj-btn hj-get" href="/api/hujjat?kod=' + encodeURIComponent(ACC.kod) + '&id=' + encodeURIComponent(h.id) + '">↓ Yuklab olish</a>';
+    if (own) act = '<a class="hj-btn hj-get" href="/api/hujjat?t=' + encodeURIComponent(ACC.t) + '&id=' + encodeURIComponent(h.id) + '">↓ Yuklab olish</a>';
     else if (free) act = '<a class="hj-btn hj-get" href="' + esc(h.bepul) + '" download>↓ Yuklab olish</a>';
     else act = '<a class="hj-btn hj-buy" href="' + esc(buyUrl(h)) + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tg"/></svg>Sotib olish</a>';
     return '<article class="hj-row' + (own ? ' own' : '') + '">' +
@@ -63,22 +63,36 @@
     }).join('');
   }
 
-  function renderAccess(msg, bad) {
+  function renderAccess(msg) {
     var a = $('hjAccess');
-    if (!ACC && !msg) { a.hidden = true; a.innerHTML = ''; return; }
     a.hidden = false;
-    if (bad) { a.innerHTML = '<div class="gr-bad"><b>Havola ishlamayapti</b><p>' + esc(msg) + ' Menejerga yozing: <a href="' + esc(buyUrl()) + '" target="_blank" rel="noopener">@' + esc(C.menejer) + '</a></p></div>'; return; }
+    if (!ACC) {
+      a.innerHTML = '<form class="hj-login" id="hjLogin" autocomplete="off"><div><b>Hujjat sotib olganmisiz?</b><small>Menejer bergan parolni kiriting - ochilgan hujjatlarni yuklab olasiz.</small></div>' +
+        '<input id="hjPw" type="text" inputmode="text" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX" maxlength="12" aria-label="Parol">' +
+        '<button class="hj-btn hj-buy" type="submit">Kirish</button>' + (msg ? '<p class="hj-lerr">' + esc(msg) + '</p>' : '') + '</form>';
+      $('hjLogin').onsubmit = function (e) { e.preventDefault(); login($('hjPw').value); };
+      return;
+    }
     var n = C.hujjatlar.filter(has).length;
     a.innerHTML = '<div class="gr-ok"><span class="gr-tick" aria-hidden="true">✓</span><div><b>' + (ACC.ism ? esc(ACC.ism) + ', ' : '') + 'sizga ' + n + ' ta hujjat ochilgan</b>' +
-      '<p>Quyida «Sizda bor» belgisi turgan hujjatlarni yuklab olishingiz mumkin' + (ACC.tugash ? ' (' + esc(ACC.tugash) + ' gacha)' : '') + '. Havolani boshqalarga bermang.</p>' +
+      '<p>«Sizda bor» belgisi turgan hujjatlarni yuklab olishingiz mumkin' + (ACC.tugash ? ' (' + esc(ACC.tugash) + ' gacha)' : '') + '. Parol faqat shu internet manzilida ishlaydi - uni boshqalarga bermang.</p>' +
       '<button type="button" class="hj-out" id="hjOut">Chiqish</button></div></div>';
     $('hjOut').onclick = function () { ACC = null; store(''); renderAccess(); render(); };
   }
 
-  function checkCode(kod) {
-    return fetch('/api/hujjat?kod=' + encodeURIComponent(kod), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
-      if (j && j.ok) { ACC = { kod: kod, ids: j.ids || [], ism: j.ism || '', tugash: j.tugash || '' }; store(kod); renderAccess(); }
-      else { ACC = null; store(''); renderAccess((j && j.xato) || 'Havola notoʻgʻri.', true); }
+  function login(pw) {
+    var btn = document.querySelector('#hjLogin button'); if (btn) { btn.disabled = true; btn.textContent = '...'; }
+    fetch('/api/hujjat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ amal: 'kirish', parol: pw }) })
+      .then(function (r) { return r.json(); }).then(function (j) {
+        if (j && j.ok) { ACC = { t: j.t, ids: j.ids || [], ism: j.ism || '', tugash: j.tugash || '' }; store(j.t); renderAccess(); render(); }
+        else renderAccess((j && j.xato) || 'Parol notoʻgʻri.');
+      }).catch(function () { renderAccess('Tarmoq xatosi. Qayta urinib koʻring.'); });
+  }
+
+  function checkToken(t) {
+    return fetch('/api/hujjat?t=' + encodeURIComponent(t), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+      if (j && j.ok) { ACC = { t: t, ids: j.ids || [], ism: j.ism || '', tugash: j.tugash || '' }; renderAccess(); }
+      else { ACC = null; store(''); renderAccess(j && j.xato); }
       render();
     }).catch(function () {});
   }
@@ -98,9 +112,7 @@
   fetch('hujjatlar.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) {
     C.yonalishlar = j.yonalishlar || []; C.hujjatlar = j.hujjatlar || []; if (j.menejer) C.menejer = j.menejer;
     renderCats(); render();
-    var p = new URLSearchParams(location.search), kod = p.get('kod');
-    if (kod) history.replaceState(null, '', location.pathname);
-    kod = kod || stored();
-    if (kod) checkCode(kod);
+    var t = stored();
+    if (t) checkToken(t); else renderAccess();
   }).catch(function () { $('hjList').innerHTML = '<p class="gr-empty">Maʼlumotlarni yuklab boʻlmadi.</p>'; });
 })();

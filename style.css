@@ -1034,3 +1034,10 @@ footer{margin-top:0;background:#070E22}
 .hj-sec + .hj-sec{margin-top:6px}
 @media (max-width:900px){.hj-rows{grid-template-columns:1fr}}
 @media (max-width:480px){.hj-row{flex-wrap:wrap}.hj-act{flex-direction:row;width:100%}.hj-act .hj-btn{flex:1}}
+.hj-login{display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:var(--brand-soft);border:1px solid rgba(27,62,152,.18);border-radius:16px;padding:16px 18px}
+.hj-login > div{flex:1 1 260px;display:grid;gap:2px}
+.hj-login small{color:var(--muted);font-size:.85rem}
+.hj-login input{flex:0 1 190px;min-width:150px;font:800 1.05rem var(--f);letter-spacing:.12em;text-transform:uppercase;padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.hj-login input:focus{outline:0;border-color:var(--brand)}
+.hj-login .hj-btn{padding:11px 20px;font-size:.9rem}
+.hj-lerr{flex:1 0 100%;margin:0;color:#B91C1C;font-weight:700;font-size:.88rem}

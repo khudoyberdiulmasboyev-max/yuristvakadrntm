@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hujjatlarga kirish berish - «Yurist va Kadr»</title>
+<title>Mijoz parollari - «Yurist va Kadr»</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap">
@@ -27,13 +27,27 @@ body{margin:0;background:var(--soft)}
 .ad-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .ad-row a,.ad-row button{font:800 .88rem var(--f);padding:9px 14px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;background:var(--brand);color:#fff}
 .ad-err{color:#B91C1C;font-weight:700;margin-top:10px}
+.ad{max-width:980px}
+.ad-pw{font:900 2rem var(--f);letter-spacing:.14em;color:var(--brand-deep);margin:6px 0}
+.ad-tbl{width:100%;border-collapse:collapse;font-size:.86rem}
+.ad-tbl th{text-align:left;color:var(--muted);font-weight:800;font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;padding:8px 6px;border-bottom:1px solid var(--line)}
+.ad-tbl td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.ad-tbl td b{display:block}
+.ad-tbl small{color:var(--muted)}
+.ad-tbl .warn{color:#B45309;font-weight:700}
+.ad-tbl .off{color:#B91C1C;font-weight:700}
+.ad-tbl .okk{color:#15803D;font-weight:700}
+.ad-acts{display:flex;flex-wrap:wrap;gap:5px}
+.ad-acts button{font:800 .74rem var(--f);padding:5px 9px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.ad-acts button.del{color:#B91C1C;border-color:#F3B3B3}
+.ad-scroll{overflow-x:auto}
 </style>
 </head>
 <body>
 <main class="ad">
   <p><a href="hujjatlar.html" style="color:var(--brand);font-weight:800;text-decoration:none">← Namunalar sahifasiga</a></p>
-  <h1>Hujjatlarga kirish berish</h1>
-  <p class="mut">Mijoz toʻlov qilgach, shu yerda unga shaxsiy havola yarating va Telegramda yuboring. Havola orqali mijoz faqat belgilangan hujjatlarni yuklab oladi.</p>
+  <h1>Mijoz parollari</h1>
+  <p class="mut">Toʻlovdan soʻng mijozga parol yarating va Telegramda yuboring. Parol mijoz birinchi kirgan IP manzilga bogʻlanadi va boshqa manzildan ishlamaydi.</p>
 
   <section class="ad-box" id="login">
     <label class="f" for="pw">Admin parol</label>
@@ -43,16 +57,22 @@ body{margin:0;background:var(--soft)}
   </section>
 
   <section class="ad-box" id="form" hidden>
-    <label class="f" for="ism">Mijoz ismi (havolada koʻrinadi)</label>
-    <input id="ism" type="text" maxlength="60" placeholder="Masalan: Dilnoza Karimova">
-    <label class="f" for="kun">Havola muddati</label>
-    <select id="kun"><option value="7">7 kun</option><option value="30" selected>30 kun</option><option value="90">90 kun</option><option value="365">1 yil</option><option value="0">Muddatsiz</option></select>
+    <h2 style="margin:0;font-size:1.15rem;font-weight:900">Yangi parol</h2>
+    <label class="f" for="ism">Mijoz ismi va telefoni</label>
+    <input id="ism" type="text" maxlength="60" placeholder="Masalan: Dilnoza Karimova, +998 90 123 45 67">
+    <label class="f" for="kun">Muddat</label>
+    <select id="kun"><option value="30" selected>1 oy (30 kun)</option><option value="7">7 kun</option><option value="90">3 oy</option><option value="180">6 oy</option><option value="365">1 yil</option></select>
     <label class="f">Qaysi hujjatlar ochilsin</label>
-    <label><input type="checkbox" id="all"> <b>Barcha hujjatlar (keyin qoʻshiladiganlari ham)</b></label>
+    <label><input type="checkbox" id="all" checked> <b>Barcha hujjatlar (keyin qoʻshiladiganlari ham)</b></label>
     <div id="cats"></div>
-    <button class="btn btn-gold" id="make" type="button">Havola yaratish</button>
+    <button class="btn btn-gold" id="make" type="button">Parol yaratish</button>
     <p class="ad-err" id="ferr" hidden></p>
     <div class="ad-out" id="out" hidden></div>
+  </section>
+
+  <section class="ad-box" id="listBox" hidden>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2 style="margin:0;font-size:1.15rem;font-weight:900">Berilgan parollar</h2><button type="button" class="hj-btn hj-see" id="reload">↻ Yangilash</button></div>
+    <div class="ad-scroll"><table class="ad-tbl"><thead><tr><th>Mijoz</th><th>Muddat</th><th>IP manzil</th><th>Faollik</th><th></th></tr></thead><tbody id="rows"><tr><td colspan="5">Yuklanmoqda…</td></tr></tbody></table></div>
   </section>
 </main>
 <script>
@@ -62,30 +82,58 @@ body{margin:0;background:var(--soft)}
   var pw = '';
   try { pw = sessionStorage.getItem('yk_hadm') || ''; } catch (e) {}
   function post(body) {
+    body.admin = pw;
     return fetch('/api/hujjat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(function (r) { return r.json(); });
   }
   function login() {
-    post({ amal: 'kirish', parol: pw }).then(function (j) {
-      if (!j.ok) { $('lerr').hidden = false; $('lerr').textContent = j.xato || 'Xato'; return; }
+    post({ amal: 'admin' }).then(function (j) {
+      if (!j.ok) { $('lerr').hidden = false; $('lerr').textContent = j.xato || 'Xato'; try { sessionStorage.removeItem('yk_hadm'); } catch (e) {} return; }
       try { sessionStorage.setItem('yk_hadm', pw); } catch (e) {}
-      $('login').hidden = true; $('form').hidden = false; load();
+      $('login').hidden = true; $('form').hidden = false; $('listBox').hidden = false; load(); list();
     }).catch(function () { $('lerr').hidden = false; $('lerr').textContent = 'Tarmoq xatosi'; });
   }
+  var NAMES = {};
   function load() {
     fetch('hujjatlar.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (C) {
+      (C.yonalishlar || []).forEach(function (y) { NAMES['y:' + y.id] = y.nomi; });
+      (C.hujjatlar || []).forEach(function (h) { NAMES[h.id] = h.nomi; });
       $('cats').innerHTML = (C.yonalishlar || []).map(function (y) {
         var docs = (C.hujjatlar || []).filter(function (h) { return h.yonalish === y.id && !(h.bepul && !h.narx); });
         if (!docs.length) return '';
-        return '<div class="ad-cat"><label><input type="checkbox" data-y="' + esc(y.id) + '"> ' + esc(y.nomi) + ' <small>(butun yoʻnalish)</small></label><div class="ad-docs">' +
-          docs.map(function (h) { return '<label><input type="checkbox" data-id="' + esc(h.id) + '" data-of="' + esc(y.id) + '"> ' + esc(h.nomi) + (h.narx ? ' <small>· ' + h.narx + ' soʻm</small>' : '') + '</label>'; }).join('') + '</div></div>';
-      }).join('') || '<p class="mut">Hozircha pullik hujjatlar yoʻq.</p>';
+        return '<div class="ad-cat"><label><input type="checkbox" data-y="' + esc(y.id) + '" disabled> ' + esc(y.nomi) + ' <small>(butun yoʻnalish)</small></label><div class="ad-docs">' +
+          docs.map(function (h) { return '<label><input type="checkbox" data-id="' + esc(h.id) + '" data-of="' + esc(y.id) + '" disabled> ' + esc(h.nomi) + '</label>'; }).join('') + '</div></div>';
+      }).join('');
+    });
+  }
+  function idsText(ids) { return ids.indexOf('*') > -1 ? 'Barcha hujjatlar' : ids.map(function (i) { return NAMES[i] || i; }).join('; '); }
+  function list() {
+    post({ amal: 'royxat' }).then(function (j) {
+      if (!j.ok) { $('rows').innerHTML = '<tr><td colspan="5" class="off">' + esc(j.xato) + '</td></tr>'; return; }
+      if (!j.list.length) { $('rows').innerHTML = '<tr><td colspan="5"><small>Hali parol berilmagan.</small></td></tr>'; return; }
+      $('rows').innerHTML = j.list.map(function (r) {
+        return '<tr><td><b>' + esc(r.ism || '-') + '</b><small>••••-' + esc(r.oxiri) + ' · ' + esc(idsText(r.ids)) + '</small><br><small>Berildi: ' + esc(r.yaratildi) + '</small></td>' +
+          '<td>' + (r.tugash ? '<span class="' + (r.muddati_otgan ? 'off' : '') + '">' + esc(r.tugash) + (r.muddati_otgan ? ' (tugagan)' : '') + '</span>' : 'muddatsiz') + '</td>' +
+          '<td>' + (r.ip ? '<b>' + esc(r.ip) + '</b><small>' + esc(r.faol) + ' dan</small>' : '<small>hali kirilmagan</small>') +
+            (r.rad ? '<br><span class="warn">⚠ Boshqa IP\'dan ' + r.rad + ' marta urinish</span><br><small>' + esc(r.radIp) + ' · ' + esc(r.radVaqt) + '</small>' : '') + '</td>' +
+          '<td><small>Oxirgi kirish: ' + esc(r.kirish || '-') + '</small><br><small>Yuklab olindi: ' + r.yuklashlar + ' ta</small></td>' +
+          '<td><div class="ad-acts"><button data-a="ip" data-h="' + esc(r.h) + '"' + (r.ip ? '' : ' disabled') + '>IP\'ni tozalash</button><button data-a="uzaytir" data-h="' + esc(r.h) + '">+30 kun</button><button class="del" data-a="ochir" data-h="' + esc(r.h) + '">Oʻchirish</button></div></td></tr>';
+      }).join('');
     });
   }
   document.addEventListener('change', function (e) {
     var y = e.target.getAttribute('data-y');
     if (y) document.querySelectorAll('[data-of="' + y + '"]').forEach(function (c) { c.checked = e.target.checked; c.disabled = e.target.checked; });
-    if (e.target.id === 'all') document.querySelectorAll('#cats input').forEach(function (c) { c.disabled = e.target.checked; });
+    if (e.target.id === 'all') document.querySelectorAll('#cats input').forEach(function (c) { c.disabled = e.target.checked; if (e.target.checked) c.checked = false; });
   });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-a]');
+    if (!b) return;
+    var a = b.getAttribute('data-a'), h = b.getAttribute('data-h');
+    if (a === 'ochir' && !confirm('Parol oʻchirilsinmi? Mijoz endi hujjatlarni yuklab ololmaydi.')) return;
+    b.disabled = true;
+    post({ amal: a, h: h, kun: 30 }).then(function (j) { if (!j.ok) alert(j.xato || 'Xato'); list(); });
+  });
+  $('reload').onclick = list;
   $('enter').onclick = function () { pw = $('pw').value.trim(); login(); };
   $('pw').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('enter').click(); });
   $('make').onclick = function () {
@@ -98,14 +146,17 @@ body{margin:0;background:var(--soft)}
     $('ferr').hidden = true;
     if (!ids.length) { $('ferr').hidden = false; $('ferr').textContent = 'Kamida bitta hujjat tanlang'; return; }
     var ism = $('ism').value.trim();
-    post({ amal: 'kod', parol: pw, ids: ids, kun: $('kun').value, ism: ism }).then(function (j) {
+    $('make').disabled = true;
+    post({ amal: 'yangi', ids: ids, kun: $('kun').value, ism: ism }).then(function (j) {
+      $('make').disabled = false;
       if (!j.ok) { $('ferr').hidden = false; $('ferr').textContent = j.xato || 'Xato'; return; }
-      var text = 'Assalomu alaykum' + (ism ? ', ' + ism : '') + '! Hujjat namunalarini yuklab olish uchun shaxsiy havolangiz' + (j.tugash ? ' (' + j.tugash + ' gacha amal qiladi)' : '') + ':\n' + j.havola;
+      var text = 'Assalomu alaykum! «Yurist va Kadr» hujjat namunalariga kirish:\n\n1) www.yuristvakadr.uz/hujjatlar.html sahifasini oching\n2) «Hujjat sotib olganmisiz?» oynasiga parolni kiriting: ' + j.parol + '\n\nParol ' + (j.tugash ? j.tugash + ' gacha' : 'muddatsiz') + ' amal qiladi va faqat siz birinchi kirgan internet manzilida ishlaydi. Uni boshqalarga bermang.';
       $('out').hidden = false;
-      $('out').innerHTML = '<b>Havola tayyor' + (j.tugash ? ' · ' + esc(j.tugash) + ' gacha' : ' · muddatsiz') + '</b>' + esc(j.havola) +
-        '<div class="ad-row"><button type="button" id="cp">Xabarni nusxalash</button><a href="https://t.me/share/url?url=' + encodeURIComponent(j.havola) + '&text=' + encodeURIComponent(text.split('\n')[0]) + '" target="_blank" rel="noopener">Telegramda yuborish</a></div>';
+      $('out').innerHTML = '<b>Parol tayyor' + (j.tugash ? ' · ' + esc(j.tugash) + ' gacha' : '') + '</b><div class="ad-pw">' + esc(j.parol) + '</div><small>Bu parol faqat hozir koʻrinadi - mijozga darhol yuboring.</small>' +
+        '<div class="ad-row"><button type="button" id="cp">Xabarni nusxalash</button></div>';
       $('cp').onclick = function () { navigator.clipboard.writeText(text).then(function () { $('cp').textContent = 'Nusxalandi ✓'; }); };
-    }).catch(function () { $('ferr').hidden = false; $('ferr').textContent = 'Tarmoq xatosi'; });
+      $('ism').value = ''; list();
+    }).catch(function () { $('make').disabled = false; $('ferr').hidden = false; $('ferr').textContent = 'Tarmoq xatosi'; });
   };
   if (pw) login();
 })();
