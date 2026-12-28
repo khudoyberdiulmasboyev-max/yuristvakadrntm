@@ -1,10 +1,38 @@
 {
   "cleanUrls": false,
   "rewrites": [
-    { "source": "/feed.php", "destination": "/api/feed" },
-    { "source": "/ariza.php", "destination": "/api/ariza" }
+    {
+      "source": "/feed.php",
+      "destination": "/api/feed"
+    },
+    {
+      "source": "/ariza.php",
+      "destination": "/api/ariza"
+    }
   ],
   "headers": [
-    { "source": "/img/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }] }
-  ]
+    {
+      "source": "/img/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
+    },
+    {
+      "source": "/hujjat-fayl/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
+  ],
+  "functions": {
+    "api/hujjat.js": {
+      "includeFiles": "{hujjat-fayl/**,hujjatlar.json}"
+    }
+  }
 }

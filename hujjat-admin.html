@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hujjatlarga kirish berish - «Yurist va Kadr»</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+body{margin:0;background:var(--soft)}
+.ad{max-width:760px;margin:0 auto;padding:32px 18px 60px}
+.ad h1{font-size:1.6rem;font-weight:900;margin:0 0 4px}
+.ad .mut{color:var(--muted);font-size:.92rem}
+.ad-box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:18px}
+.ad label.f{display:block;font-weight:800;font-size:.85rem;margin:14px 0 6px}
+.ad input[type=text],.ad input[type=password],.ad select{width:100%;box-sizing:border-box;font:600 1rem var(--f);padding:11px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.ad-cat{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.ad-cat > label{font-weight:800}
+.ad-docs{display:grid;gap:4px;margin:6px 0 0 24px}
+.ad-docs label{font-size:.92rem}
+.ad-docs small{color:var(--muted)}
+.ad .btn{margin-top:18px;border:0;cursor:pointer}
+.ad-out{margin-top:16px;padding:16px;border-radius:12px;background:#E8F6EE;border:1px solid #9BD5B4;word-break:break-all}
+.ad-out b{display:block;margin-bottom:6px}
+.ad-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.ad-row a,.ad-row button{font:800 .88rem var(--f);padding:9px 14px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;background:var(--brand);color:#fff}
+.ad-err{color:#B91C1C;font-weight:700;margin-top:10px}
+</style>
+</head>
+<body>
+<main class="ad">
+  <h1>Hujjatlarga kirish berish</h1>
+  <p class="mut">Mijoz toʻlov qilgach, shu yerda unga shaxsiy havola yarating va Telegramda yuboring. Havola orqali mijoz faqat belgilangan hujjatlarni yuklab oladi.</p>
+
+  <section class="ad-box" id="login">
+    <label class="f" for="pw">Admin parol</label>
+    <input id="pw" type="password" autocomplete="current-password">
+    <button class="btn btn-gold" id="enter" type="button">Kirish</button>
+    <p class="ad-err" id="lerr" hidden></p>
+  </section>
+
+  <section class="ad-box" id="form" hidden>
+    <label class="f" for="ism">Mijoz ismi (havolada koʻrinadi)</label>
+    <input id="ism" type="text" maxlength="60" placeholder="Masalan: Dilnoza Karimova">
+    <label class="f" for="kun">Havola muddati</label>
+    <select id="kun"><option value="7">7 kun</option><option value="30" selected>30 kun</option><option value="90">90 kun</option><option value="365">1 yil</option><option value="0">Muddatsiz</option></select>
+    <label class="f">Qaysi hujjatlar ochilsin</label>
+    <label><input type="checkbox" id="all"> <b>Barcha hujjatlar (keyin qoʻshiladiganlari ham)</b></label>
+    <div id="cats"></div>
+    <button class="btn btn-gold" id="make" type="button">Havola yaratish</button>
+    <p class="ad-err" id="ferr" hidden></p>
+    <div class="ad-out" id="out" hidden></div>
+  </section>
+</main>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]; }); };
+  var pw = '';
+  try { pw = sessionStorage.getItem('yk_hadm') || ''; } catch (e) {}
+  function post(body) {
+    return fetch('/api/hujjat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(function (r) { return r.json(); });
+  }
+  function login() {
+    post({ amal: 'kirish', parol: pw }).then(function (j) {
+      if (!j.ok) { $('lerr').hidden = false; $('lerr').textContent = j.xato || 'Xato'; return; }
+      try { sessionStorage.setItem('yk_hadm', pw); } catch (e) {}
+      $('login').hidden = true; $('form').hidden = false; load();
+    }).catch(function () { $('lerr').hidden = false; $('lerr').textContent = 'Tarmoq xatosi'; });
+  }
+  function load() {
+    fetch('hujjatlar.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (C) {
+      $('cats').innerHTML = (C.yonalishlar || []).map(function (y) {
+        var docs = (C.hujjatlar || []).filter(function (h) { return h.yonalish === y.id && !(h.bepul && !h.narx); });
+        if (!docs.length) return '';
+        return '<div class="ad-cat"><label><input type="checkbox" data-y="' + esc(y.id) + '"> ' + esc(y.nomi) + ' <small>(butun yoʻnalish)</small></label><div class="ad-docs">' +
+          docs.map(function (h) { return '<label><input type="checkbox" data-id="' + esc(h.id) + '" data-of="' + esc(y.id) + '"> ' + esc(h.nomi) + (h.narx ? ' <small>· ' + h.narx + ' soʻm</small>' : '') + '</label>'; }).join('') + '</div></div>';
+      }).join('') || '<p class="mut">Hozircha pullik hujjatlar yoʻq.</p>';
+    });
+  }
+  document.addEventListener('change', function (e) {
+    var y = e.target.getAttribute('data-y');
+    if (y) document.querySelectorAll('[data-of="' + y + '"]').forEach(function (c) { c.checked = e.target.checked; c.disabled = e.target.checked; });
+    if (e.target.id === 'all') document.querySelectorAll('#cats input').forEach(function (c) { c.disabled = e.target.checked; });
+  });
+  $('enter').onclick = function () { pw = $('pw').value.trim(); login(); };
+  $('pw').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('enter').click(); });
+  $('make').onclick = function () {
+    var ids = [];
+    if ($('all').checked) ids = ['*'];
+    else {
+      document.querySelectorAll('[data-y]:checked').forEach(function (c) { ids.push('y:' + c.getAttribute('data-y')); });
+      document.querySelectorAll('[data-id]:checked:not(:disabled)').forEach(function (c) { ids.push(c.getAttribute('data-id')); });
+    }
+    $('ferr').hidden = true;
+    if (!ids.length) { $('ferr').hidden = false; $('ferr').textContent = 'Kamida bitta hujjat tanlang'; return; }
+    var ism = $('ism').value.trim();
+    post({ amal: 'kod', parol: pw, ids: ids, kun: $('kun').value, ism: ism }).then(function (j) {
+      if (!j.ok) { $('ferr').hidden = false; $('ferr').textContent = j.xato || 'Xato'; return; }
+      var text = 'Assalomu alaykum' + (ism ? ', ' + ism : '') + '! Hujjat namunalarini yuklab olish uchun shaxsiy havolangiz' + (j.tugash ? ' (' + j.tugash + ' gacha amal qiladi)' : '') + ':\n' + j.havola;
+      $('out').hidden = false;
+      $('out').innerHTML = '<b>Havola tayyor' + (j.tugash ? ' · ' + esc(j.tugash) + ' gacha' : ' · muddatsiz') + '</b>' + esc(j.havola) +
+        '<div class="ad-row"><button type="button" id="cp">Xabarni nusxalash</button><a href="https://t.me/share/url?url=' + encodeURIComponent(j.havola) + '&text=' + encodeURIComponent(text.split('\n')[0]) + '" target="_blank" rel="noopener">Telegramda yuborish</a></div>';
+      $('cp').onclick = function () { navigator.clipboard.writeText(text).then(function () { $('cp').textContent = 'Nusxalandi ✓'; }); };
+    }).catch(function () { $('ferr').hidden = false; $('ferr').textContent = 'Tarmoq xatosi'; });
+  };
+  if (pw) login();
+})();
+</script>
+</body>
+</html>

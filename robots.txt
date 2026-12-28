@@ -5,3 +5,6 @@ Disallow: /ariza.php
 Sitemap: https://www.yuristvakadr.uz/sitemap.xml
 Disallow: /guruhlar.html
 Disallow: /guruhlar.json
+Disallow: /hujjat-admin.html
+Disallow: /hujjat-fayl/
+Disallow: /api/

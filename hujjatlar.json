@@ -1,0 +1,13 @@
+{
+ "menejer": "yuristkadr_menejer",
+ "yonalishlar": [
+  {"id": "shartnomani-bekor-qilish", "nomi": "Mehnat shartnomasini bekor qilish"},
+  {"id": "intizomiy-javobgarlik", "nomi": "Intizomiy javobgarlik va ishdan chetlashtirish"}
+ ],
+ "hujjatlar": [
+  {"id": "sinov-natijasida-shartnomani-bekor-qilish", "nomi": "Dastlabki sinov natijasiga koʻra mehnat shartnomasini bekor qilish", "tavsif": "Buyruq va xodimga ogohlantirish xati", "yonalish": "shartnomani-bekor-qilish", "tur": "docx", "narx": 0, "bepul": "sinov-natijasida-shartnomani-bekor-qilish.docx", "rasm": "hujjat-rasm/sinov-natijasida-shartnomani-bekor-qilish.jpg"},
+  {"id": "vazifalarni-buzish-sababli-bekor-qilish", "nomi": "Mehnat vazifalari muntazam buzilgani sababli shartnomani bekor qilish", "tavsif": "Buyruq namunasi, ikki variantda", "yonalish": "shartnomani-bekor-qilish", "tur": "docx", "narx": 0, "bepul": "vazifalarni-buzish-sababli-bekor-qilish.docx", "rasm": "hujjat-rasm/vazifalarni-buzish-sababli-bekor-qilish.jpg"},
+  {"id": "ishdan-chetlashtirish", "nomi": "Mast holatda ishga kelgan xodimni ishdan chetlashtirish", "tavsif": "Buyruq namunasi", "yonalish": "intizomiy-javobgarlik", "tur": "docx", "narx": 0, "bepul": "ishdan-chetlashtirish.docx", "rasm": "hujjat-rasm/ishdan-chetlashtirish.jpg"},
+  {"id": "intizomiy-jazoni-olib-tashlash", "nomi": "Intizomiy jazoni muddatidan avval olib tashlash", "tavsif": "Buyruq namunasi", "yonalish": "intizomiy-javobgarlik", "tur": "docx", "narx": 0, "bepul": "intizomiy-jazoni-olib-tashlash.docx", "rasm": "hujjat-rasm/intizomiy-jazoni-olib-tashlash.jpg"}
+ ]
+}
